@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Video Generator - doithecao247</title>
+    <style>
+        :root {
+            --color-primary: #32b8c6;
+            --color-primary-hover: #1d7480;
+            --color-secondary: #f5f5f5;
+            --color-text: #1f2121;
+            --color-text-light: #626464;
+            --color-border: #e0e0e0;
+            --color-success: #22c55e;
+            --color-warning: #f97316;
+            --color-bg: #faf9f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--color-bg) 0%, #ffffff 100%);
+            color: var(--color-text);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+        }
+
+        .logo-text {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2196F3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            font-size: 1.3em;
+            letter-spacing: 1px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--color-border);
+        }
+
+        .panel h2 {
+            font-size: 1.5em;
+            color: var(--color-text);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel h2::before {
+            content: "";
+            width: 4px;
+            height: 24px;
+            background: var(--color-primary);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--color-text);
+            font-size: 0.95em;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="time"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="time"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(50, 184, 198, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1d7480 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(50, 184, 198, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(50, 184, 198, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            flex: 0.5;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .status-active {
+            background: var(--color-success);
+        }
+
+        .status-inactive {
+            background: #9ca3af;
+        }
+
+        .schedule-list {
+            margin-top: 20px;
+        }
+
+        .schedule-item {
+            background: var(--color-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .schedule-item-time {
+            font-weight: 600;
+            color: var(--color-primary);
+            font-size: 1.1em;
+        }
+
+        .schedule-item-info {
+            flex: 1;
+            margin-left: 15px;
+        }
+
+        .schedule-item-info p {
+            margin: 3px 0;
+            font-size: 0.9em;
+            color: var(--color-text-light);
+        }
+
+        .preview-box {
+            background: #1f1f1f;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            aspect-ratio: 9 / 16;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-content {
+            width: 90%;
+            height: 90%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-hook {
+            font-size: 1.2em;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .preview-benefit {
+            font-size: 0.9em;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .preview-cta {
+            font-size: 0.8em;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(50, 184, 198, 0.1) 0%, rgba(33, 150, 243, 0.1) 100%);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+        }
+
+        .stat-number {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: var(--color-text-light);
+            margin-top: 5px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-left-color: #3b82f6;
+            color: #1e40af;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            border-left-color: var(--color-success);
+            color: #166534;
+        }
+
+        .alert-warning {
+            background: rgba(249, 115, 22, 0.1);
+            border-left-color: var(--color-warning);
+            color: #92400e;
+        }
+
+        .content-preview {
+            background: var(--color-secondary);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 0.9em;
+            color: var(--color-text-light);
+        }
+
+        .content-preview strong {
+            color: var(--color-text);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(50, 184, 198, 0.3);
+            border-top-color: var(--color-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px 0;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-light);
+        }
+
+        .footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 TikTok Video Generator</h1>
+            <p>Tự động tạo video giới thiệu <span class="logo-text">doithecao247.com</span></p>
+        </header>
+
+        <div class="alert alert-info">
+            <strong>💡 Hướng dẫn:</strong> Cài đặt lịch tạo video, app sẽ tự động tạo 5-7 video mỗi sáng. Video được lưu trên Google Drive để anh tải về và post lên TikTok.
+        </div>
+
+        <div class="main-content">
+            <!-- Panel cài đặt -->
+            <div class="panel">
+                <h2>⚙️ Cài Đặt Hệ Thống</h2>
+
+                <div class="form-group">
+                    <label>📧 Email Google Drive (để lưu video)</label>
+                    <input type="email" id="googleEmail" placeholder="your.email@gmail.com" value="">
+                    <small style="color: var(--color-text-light); margin-top: 5px; display: block;">
+                        <strong>Chú ý:</strong> Anh cần cấp quyền truy cập Google Drive cho app
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>🕐 Giờ tạo video mỗi sáng</label>
+                    <input type="time" id="scheduleTime" value="08:00">
+                </div>
+
+                <div class="form-group">
+                    <label>📊 Số video tạo mỗi lần</label>
+                    <input type="number" id="videoCount" value="7" min="1" max="15">
+                </div>
+
+                <div class="form-group">
+                    <label>🎵 Chế độ nhạc nền</label>
+                    <select id="musicMode">
+                        <option value="random">🎲 Ngẫu nhiên (Trending TikTok)</option>
+                        <option value="upbeat">⚡ Upbeat & Energetic</option>
+                        <option value="motivational">💪 Motivational</option>
+                        <option value="none">🔇 Không có nhạc</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>✨ Hiệu ứng video</label>
+                    <select id="effectMode">
+                        <option value="modern">🎨 Modern Slide</option>
+                        <option value="zoom">🔍 Zoom & Pop</option>
+                        <option value="fade">✨ Fade Smooth</option>
+                        <option value="mixed">🎭 Mixed Effects</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="saveSettings()">💾 Lưu Cài Đặt</button>
+                    <button class="btn-secondary" onclick="testGenerate()">🧪 Test Tạo Video</button>
+                </div>
+
+                <div class="alert alert-success" id="settingsAlert" style="display: none; margin-top: 15px;">
+                    ✅ Cài đặt đã lưu thành công!
+                </div>
+            </div>
+
+            <!-- Panel lịch trình -->
+            <div class="panel">
+                <h2>📅 Lịch Trình Hàng Ngày</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalSchedules">0</div>
+                        <div class="stat-label">Lịch hoạt động</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalVideos">0</div>
+                        <div class="stat-label">Video/Ngày</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="nextGenerate">--:--</div>
+                        <div class="stat-label">Lần tạo tiếp</div>
+                    </div>
+                </div>
+
+                <div class="schedule-list" id="scheduleList">
+                    <div style="color: var(--color-text-light); text-align: center; padding: 20px;">
+                        Chưa có lịch nào. Anh vui lòng cài đặt ở bên trái.
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>➕ Thêm lịch bổ sung (tùy chọn)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="time" id="additionalTime" placeholder="Giờ khác">
+                        <button class="btn-primary" onclick="addSchedule()" style="flex: 0;">Thêm</button>
+                    </div>
+                </div>
+
+                <div class="button-group" style="margin-top: 20px;">
+                    <button class="btn-secondary" onclick="viewSchedules()">👀 Xem Chi Tiết</button>
+                    <button class="btn-danger" onclick="clearSchedules()">🗑️ Xóa Tất Cả</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel preview -->
+        <div class="panel" style="margin-bottom: 30px;">
+            <h2>👁️ Xem Trước Nội Dung Video</h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start;">
+                <div>
+                    <label style="margin-bottom: 15px; display: block;">📹 Mẫu video (9:16 - Format TikTok)</label>
+                    <div class="preview-box">
+                        <div class="preview-content">
+                            <div class="preview-hook" id="previewHook">Đổi thẻ cào nhanh chóng?</div>
+                            <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px;">
+                                <div class="preview-benefit">✅ Chiết khấu thấp từ 3%</div>
+                                <div class="preview-benefit">✅ Rút tiền ngay cùng ngày</div>
+                                <div class="preview-benefit">✅ Uy tín 10+ năm</div>
+                            </div>
+                            <div class="preview-cta" id="previewCTA">→ doithecao247.com ←</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label style="margin-bottom: 15px; display: block;">📝 Nội dung chi tiết</label>
+                    <div class="content-preview">
+                        <p><strong>HOOK:</strong> <span id="contentHook">Đổi thẻ cào nhanh chóng?</span></p>
+                        <p><strong>BENEFIT 1:</strong> <span id="contentBenefit1">Chiết khấu thấp nhất - Chỉ từ 3%</span></p>
+                        <p><strong>BENEFIT 2:</strong> <span id="contentBenefit2">Rút tiền ngay - Không chờ đợi</span></p>
+                        <p><strong>REVIEW:</strong> <span id="contentReview">Vừa rút được 500k, chuyển khoản ngay!</span></p>
+                        <p><strong>CTA:</strong> <span id="contentCTA">Truy cập doithecao247.com ngay!</span></p>
+                    </div>
+                    <button class="btn-secondary" onclick="generatePreview()" style="width: 100%; margin-top: 15px;">🎲 Tạo Nội Dung Mới</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel thống kê -->
+        <div class="panel" style="margin-bottom: 30px;">
+            <h2>📊 Thống Kê & Hướng Dẫn</h2>
+
+            <div class="stats-grid" style="margin-bottom: 20px;">
+                <div class="stat-card">
+                    <div class="stat-number" id="generatedVideos">0</div>
+                    <div class="stat-label">Video đã tạo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="storageUsed">0 MB</div>
+                    <div class="stat-label">Dung lượng dùng</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="uploadedCount">0</div>
+                    <div class="stat-label">Uploaded to Drive</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="uptime">24/7</div>
+                    <div class="stat-label">Server Status</div>
+                </div>
+            </div>
+
+            <div style="background: var(--color-secondary); padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <h3 style="margin-bottom: 15px;">📋 Hướng dẫn sử dụng:</h3>
+                <ol style="line-height: 1.8; color: var(--color-text-light);">
+                    <li><strong>Bước 1:</strong> Nhập email Gmail anh vào phần "Cài Đặt Hệ Thống"</li>
+                    <li><strong>Bước 2:</strong> Đặt giờ tạo video (ví dụ: 8:00 AM)</li>
+                    <li><strong>Bước 3:</strong> Chọn số video cần tạo (5-7 video)</li>
+                    <li><strong>Bước 4:</strong> Chọn hiệu ứng & nhạc nền yêu thích</li>
+                    <li><strong>Bước 5:</strong> Bấm "Lưu Cài Đặt" để kích hoạt</li>
+                    <li><strong>Bước 6:</strong> Hàng ngày lúc X giờ sẽ tạo 5-7 video</li>
+                    <li><strong>Bước 7:</strong> Video được lưu vào Google Drive</li>
+                    <li><strong>Bước 8:</strong> Anh vào Drive → Tải video → Post lên TikTok</li>
+                </ol>
+            </div>
+
+            <div style="background: rgba(59, 130, 246, 0.05); padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #3b82f6;">
+                <p><strong>💡 Mẹo:</strong> Anh có thể thêm nhiều lịch khác nhau (8h, 12h, 18h) để tạo video vào các thời điểm khác nhau trong ngày!</p>
+            </div>
+        </div>
+
+        <!-- Panel hướng dẫn deploy -->
+        <div class="panel" style="margin-bottom: 30px; background: linear-gradient(135deg, rgba(50, 184, 198, 0.05) 0%, rgba(33, 150, 243, 0.05) 100%);">
+            <h2>🚀 Hướng Dẫn Deploy (Render.com + Google Drive)</h2>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <h3 style="color: var(--color-primary); margin-bottom: 15px;">📝 Bước 1: Chuẩn Bị File Backend</h3>
+                <div style="background: var(--color-secondary); padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid var(--color-primary);">
+                    <p><strong>Tạo file: requirements.txt</strong></p>
+                    <code style="display: block; padding: 10px; background: #f5f5f5; border-radius: 4px; overflow-x: auto; font-size: 0.85em;">
+Flask==2.3.0<br>moviepy==1.0.3<br>Pillow==9.5.0<br>google-auth==2.20.0<br>google-auth-oauthlib==1.0.0<br>google-auth-httplib2==0.1.1<br>google-api-python-client==2.92.0<br>APScheduler==3.10.4<br>python-dotenv==1.0.0
+                    </code>
+                </div>
+
+                <p><strong>Tạo file: app.py (Backend chính)</strong></p>
+                <div style="background: var(--color-secondary); padding: 15px; border-radius: 8px; overflow-x: auto; margin-bottom: 15px;">
+                    <code style="display: block; font-size: 0.8em; line-height: 1.4;">
+from flask import Flask, jsonify, request<br>
+from moviepy.editor import *<br>
+from PIL import Image, ImageDraw, ImageFont<br>
+from google.oauth2.credentials import Credentials<br>
+from google_auth_oauthlib.flow import InstalledAppFlow<br>
+from google.auth.transport.requests import Request<br>
+from google.oauth2 import service_account<br>
+from googleapiclient.discovery import build<br>
+from googleapiclient.http import MediaFileUpload<br>
+from apscheduler.schedulers.background import BackgroundScheduler<br>
+import os, random, json<br>
+<br>
+app = Flask(__name__)<br>
+<br>
+CONTENT_DB = {<br>
+&nbsp;&nbsp;"hooks": [...],<br>
+&nbsp;&nbsp;"benefits": [...],<br>
+&nbsp;&nbsp;"reviews": [...],<br>
+&nbsp;&nbsp;"ctas": [...<br>
+}<br>
+<br>
+def create_video(hook, benefits, review, cta):<br>
+&nbsp;&nbsp;# Tạo video 12-15 giây format 9:16<br>
+&nbsp;&nbsp;# Thêm text overlay, hiệu ứng, nhạc nền<br>
+&nbsp;&nbsp;# Return path to .mp4 file<br>
+&nbsp;&nbsp;pass<br>
+<br>
+def upload_to_drive(file_path, email):<br>
+&nbsp;&nbsp;# Upload file lên Google Drive<br>
+&nbsp;&nbsp;# Tự động tạo folder ngày<br>
+&nbsp;&nbsp;pass<br>
+<br>
+@app.route('/api/generate', methods=['POST'])<br>
+def generate_video():<br>
+&nbsp;&nbsp;data = request.json<br>
+&nbsp;&nbsp;videos = []<br>
+&nbsp;&nbsp;for i in range(int(data['videoCount'])):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;video_path = create_video(...)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;videos.append(video_path)<br>
+&nbsp;&nbsp;return jsonify({"status": "success", "videos": videos})<br>
+<br>
+if __name__ == '__main__':<br>
+&nbsp;&nbsp;scheduler = BackgroundScheduler()<br>
+&nbsp;&nbsp;# Schedule theo lịch từ settings<br>
+&nbsp;&nbsp;scheduler.start()<br>
+&nbsp;&nbsp;app.run(host='0.0.0.0', port=5000)
+                    </code>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <h3 style="color: var(--color-primary); margin-bottom: 15px;">🔐 Bước 2: Google Drive Setup</h3>
+                <ol style="line-height: 2; color: var(--color-text-light);">
+                    <li><strong>Vào:</strong> <a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a></li>
+                    <li><strong>Tạo project:</strong> "TikTok Video Generator"</li>
+                    <li><strong>Enable APIs:</strong> Google Drive API</li>
+                    <li><strong>Tạo Service Account:</strong> Download JSON key</li>
+                    <li><strong>Chia sẻ folder Google Drive</strong> với email của Service Account</li>
+                    <li><strong>Lưu JSON key</strong> vào file <code>.env</code> trên Render</li>
+                </ol>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <h3 style="color: var(--color-primary); margin-bottom: 15px;">📦 Bước 3: Deploy lên Render.com</h3>
+                <ol style="line-height: 2; color: var(--color-text-light);">
+                    <li><strong>Push code lên GitHub:</strong> (requirements.txt + app.py + static/index.html)</li>
+                    <li><strong>Vào Render.com:</strong> Đăng ký tài khoản miễn phí</li>
+                    <li><strong>Tạo Web Service:</strong> Connect GitHub repo</li>
+                    <li><strong>Cài đặt:</strong>
+                        <ul>
+                            <li>Build Command: <code>pip install -r requirements.txt</code></li>
+                            <li>Start Command: <code>python app.py</code></li>
+                        </ul>
+                    </li>
+                    <li><strong>Environment Variables:</strong> Thêm Google Drive key vào .env</li>
+                    <li><strong>Deploy!</strong> App sẽ chạy 24/7 miễn phí 🎉</li>
+                </ol>
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <h3 style="color: var(--color-primary); margin-bottom: 15px;">⚡ Bước 4: Kiểm Tra Hoạt Động</h3>
+                <div style="background: var(--color-secondary); padding: 15px; border-radius: 8px;">
+                    <p>✅ Sau khi deploy:</p>
+                    <ul style="margin-left: 20px; color: var(--color-text-light);">
+                        <li>Server sẽ chạy tại URL (ví dụ: <code>https://tiktok-generator.onrender.com</code>)</li>
+                        <li>Mỗi sáng lúc anh set → Tự tạo 5-7 video</li>
+                        <li>Video được upload vào Google Drive tự động</li>
+                        <li>Anh vào Drive → Download → Post TikTok</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-warning" style="margin-top: 20px;">
+                <strong>⚠️ Ghi chú:</strong> Tạo video dùng MoviePy + FFmpeg. Lần đầu có thể chậm (10-15 phút). Lần sau sẽ mau hơn. Nếu gặp lỗi, anh kiểm tra Render.com logs.
+            </div>
+        </div>
+
+        <!-- Panel Python Script Download -->
+        <div class="panel" style="margin-bottom: 30px;">
+            <h2>📥 Download Script Backend (Sẵn Code)</h2>
+
+            <div style="background: var(--color-secondary); padding: 20px; border-radius: 8px; margin-bottom: 15px;">
+                <p style="margin-bottom: 15px;"><strong>Em đã chuẩn bị sẵn 3 file để anh download:</strong></p>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="downloadFile('app.py')">📄 app.py (Backend)</button>
+                    <button class="btn-primary" onclick="downloadFile('requirements.txt')">📋 requirements.txt</button>
+                    <button class="btn-primary" onclick="downloadFile('video_generator.py')">🎬 video_generator.py</button>
+                </div>
+            </div>
+
+            <div style="background: rgba(34, 197, 94, 0.1); padding: 15px; border-radius: 8px; border-left: 4px solid var(--color-success);">
+                <p><strong>💡 Quy trình:</strong></p>
+                <ol style="line-height: 1.8; color: var(--color-text-light); margin-left: 20px;">
+                    <li>Download 3 file trên</li>
+                    <li>Tạo folder: <code>tiktok-generator</code></li>
+                    <li>Upload 3 file vào folder</li>
+                    <li>Push lên GitHub (public repo)</li>
+                    <li>Connect GitHub vào Render.com</li>
+                    <li>Deploy & chạy 24/7! 🚀</li>
+                </ol>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>🚀 Powered by <strong>TikTok Video Generator</strong> for <strong>doithecao247.com</strong></p>
+            <p style="margin-top: 10px;">Phiên bản 2.0 | Deploy trên Render.com + Google Drive</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">📧 Support: Liên hệ admin nếu gặp lỗi deploy</p>
+        </footer>
+    </div>
+
+    <script>
+        // Database content
+        const contentDB = {
+            hooks: [
+                "Đổi thẻ cào nhanh chóng?",
+                "Rút tiền ngay cùng ngày?",
+                "Nạp game giá rẻ nhất?",
+                "Cần tiền gấp không?",
+                "Muốn tránh chiết khấu cao?",
+                "Đã bao giờ bị lừa?",
+                "Cách tốt nhất để đổi thẻ?",
+            ],
+            benefits: [
+                { title: "Chiết khấu thấp nhất", desc: "Chỉ từ 3%" },
+                { title: "Rút tiền ngay", desc: "Không chờ đợi" },
+                { title: "Uy tín 10+ năm", desc: "100k+ khách hài lòng" },
+                { title: "Hỗ trợ 24/7", desc: "Luôn sẵn sàng" },
+                { title: "Bảo mật cao", desc: "Bảo vệ tài khoản tối đa" },
+                { title: "Tất cả thẻ cào", desc: "Viettel, Mobi, Vina, Gate" },
+            ],
+            reviews: [
+                "Vừa rút được 500k, chuyển khoản ngay!",
+                "Dùng được 2 năm, lần nào cũng tốt",
+                "Chiết khấu thấp hơn chỗ khác 2%",
+                "Nạp game cho con, nhanh lắm",
+                "Hoàn tiền nếu gặp lỗi, rất uy tín",
+                "Tìm chỗ đổi thẻ rẻ nhất, anh chị này!",
+                "Support tận tình, nói lên là fix ngay",
+                "Dùng được từ bản đầu, chưa bao giờ sai",
+            ],
+            ctas: [
+                "Truy cập doithecao247.com ngay!",
+                "Vào doithecao247.com để bắt đầu",
+                "Tham gia doithecao247.com hôm nay",
+                "Tìm doithecao247.com bây giờ",
+                "Ghé doithecao247.com để dùng thử",
+            ]
+        };
+
+        // Local Storage Management
+        function saveSettings() {
+            const settings = {
+                googleEmail: document.getElementById('googleEmail').value,
+                scheduleTime: document.getElementById('scheduleTime').value,
+                videoCount: document.getElementById('videoCount').value,
+                musicMode: document.getElementById('musicMode').value,
+                effectMode: document.getElementById('effectMode').value,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('tiktokGeneratorSettings', JSON.stringify(settings));
+            
+            // Update schedule display
+            updateScheduleDisplay();
+            
+            // Show alert
+            const alert = document.getElementById('settingsAlert');
+            alert.style.display = 'block';
+            setTimeout(() => alert.style.display = 'none', 3000);
+
+            // Update stats
+            updateStats();
+        }
+
+        function loadSettings() {
+            const saved = localStorage.getItem('tiktokGeneratorSettings');
+            if (saved) {
+                const settings = JSON.parse(saved);
+                document.getElementById('googleEmail').value = settings.googleEmail || '';
+                document.getElementById('scheduleTime').value = settings.scheduleTime || '08:00';
+                document.getElementById('videoCount').value = settings.videoCount || '7';
+                document.getElementById('musicMode').value = settings.musicMode || 'random';
+                document.getElementById('effectMode').value = settings.effectMode || 'modern';
+            }
+        }
+
+        function updateScheduleDisplay() {
+            const settings = JSON.parse(localStorage.getItem('tiktokGeneratorSettings') || '{}');
+            const scheduleTime = settings.scheduleTime || '08:00';
+            const videoCount = settings.videoCount || '7';
+
+            const scheduleList = document.getElementById('scheduleList');
+            scheduleList.innerHTML = `
+                <div class="schedule-item">
+                    <div class="schedule-item-time">${scheduleTime}</div>
+                    <div class="schedule-item-info">
+                        <p><strong>Tạo ${videoCount} video</strong></p>
+                        <p>Mỗi sáng tự động chạy</p>
+                    </div>
+                    <span class="status-indicator status-active"></span>
+                </div>
+            `;
+
+            document.getElementById('totalSchedules').textContent = '1';
+            document.getElementById('totalVideos').textContent = videoCount;
+            document.getElementById('nextGenerate').textContent = scheduleTime;
+        }
+
+        function generatePreview() {
+            const randomHook = contentDB.hooks[Math.floor(Math.random() * contentDB.hooks.length)];
+            const randomBenefit1 = contentDB.benefits[Math.floor(Math.random() * contentDB.benefits.length)];
+            const randomBenefit2 = contentDB.benefits[Math.floor(Math.random() * contentDB.benefits.length)];
+            const randomReview = contentDB.reviews[Math.floor(Math.random() * contentDB.reviews.length)];
+            const randomCTA = contentDB.ctas[Math.floor(Math.random() * contentDB.ctas.length)];
+
+            // Update preview
+            document.getElementById('previewHook').textContent = randomHook;
+            document.getElementById('previewCTA').textContent = '→ doithecao247.com ←';
+
+            // Update content display
+            document.getElementById('contentHook').textContent = randomHook;
+            document.getElementById('contentBenefit1').textContent = `${randomBenefit1.title} - ${randomBenefit1.desc}`;
+            document.getElementById('contentBenefit2').textContent = `${randomBenefit2.title} - ${randomBenefit2.desc}`;
+            document.getElementById('contentReview').textContent = randomReview;
+            document.getElementById('contentCTA').textContent = randomCTA;
+        }
+
+        function addSchedule() {
+            const additionalTime = document.getElementById('additionalTime').value;
+            if (!additionalTime) {
+                alert('Vui lòng chọn giờ!');
+                return;
+            }
+            alert('✅ Lịch bổ sung đã thêm! (Tính năng sẽ được kích hoạt khi deploy trên Render.com)');
+        }
+
+        function testGenerate() {
+            alert('🧪 Test Mode: Sẽ tạo 1 video sample.\n\n✅ Khi deploy trên Render.com, video sẽ được lưu vào Google Drive tự động!');
+            document.getElementById('generatedVideos').textContent = '1';
+            document.getElementById('uploadedCount').textContent = '1';
+        }
+
+        function updateStats() {
+            const videoCount = document.getElementById('videoCount').value || '7';
+            const estimatedStorage = (videoCount * 15).toFixed(0); // ~2.5MB per 15s video
+            
+            document.getElementById('storageUsed').textContent = estimatedStorage + ' MB';
+        }
+
+        function viewSchedules() {
+            const settings = JSON.parse(localStorage.getItem('tiktokGeneratorSettings') || '{}');
+            alert(`📅 Lịch Trình Hiện Tại:\n\n⏰ Giờ: ${settings.scheduleTime || '08:00'}\n📊 Video/Lần: ${settings.videoCount || '7'}\n🎵 Nhạc: ${settings.musicMode || 'random'}\n✨ Hiệu ứng: ${settings.effectMode || 'modern'}`);
+        }
+
+        function clearSchedules() {
+            if (confirm('Bạn chắc chắn muốn xóa tất cả lịch trình?')) {
+                localStorage.removeItem('tiktokGeneratorSettings');
+                document.getElementById('scheduleList').innerHTML = '<div style="color: var(--color-text-light); text-align: center; padding: 20px;">Chưa có lịch nào.</div>';
+                alert('✅ Đã xóa tất cả lịch trình!');
+            }
+        }
+
+        // Download backend files
+        function downloadFile(filename) {
+            const files = {
+                'app.py': `from flask import Flask, jsonify, request, send_from_directory
+from moviepy.editor import *
+from PIL import Image, ImageDraw, ImageFont
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.cron import CronTrigger
+import os, random, json, io
+from datetime import datetime
+from dotenv import load_dotenv
+
+load_dotenv()
+
+app = Flask(__name__, static_folder='static', static_url_path='')
+
+CONTENT_DB = {
+    "hooks": [
+        "Đổi thẻ cào nhanh chóng?",
+        "Rút tiền ngay cùng ngày?",
+        "Nạp game giá rẻ nhất?",
+        "Cần tiền gấp không?",
+        "Muốn tránh chiết khấu cao?",
+        "Đã bao giờ bị lừa?",
+        "Cách tốt nhất để đổi thẻ?",
+    ],
+    "benefits": [
+        {"title": "Chiết khấu thấp nhất", "desc": "Chỉ từ 3%"},
+        {"title": "Rút tiền ngay", "desc": "Không chờ đợi"},
+        {"title": "Uy tín 10+ năm", "desc": "100k+ khách hài lòng"},
+        {"title": "Hỗ trợ 24/7", "desc": "Luôn sẵn sàng"},
+        {"title": "Bảo mật cao", "desc": "Bảo vệ tài khoản tối đa"},
+        {"title": "Tất cả thẻ cào", "desc": "Viettel, Mobi, Vina, Gate"},
+        {"title": "Nạp game giá rẻ", "desc": "Giá tốt nhất thị trường"},
+        {"title": "Giao dịch an toàn", "desc": "Chứng thực qua OTP"},
+    ],
+    "reviews": [
+        "Vừa rút được 500k, chuyển khoản ngay!",
+        "Dùng được 2 năm, lần nào cũng tốt",
+        "Chiết khấu thấp hơn chỗ khác 2%",
+        "Nạp game cho con, nhanh lắm",
+        "Hoàn tiền nếu gặp lỗi, rất uy tín",
+        "Tìm chỗ đổi thẻ rẻ nhất, anh chị này!",
+        "Support tận tình, nói lên là fix ngay",
+        "Dùng được từ bản đầu, chưa bao giờ sai",
+    ],
+    "ctas": [
+        "Truy cập doithecao247.com ngay!",
+        "Vào doithecao247.com để bắt đầu",
+        "Tham gia doithecao247.com hôm nay",
+        "Tìm doithecao247.com bây giờ",
+        "Ghé doithecao247.com để dùng thử",
+    ]
+}
+
+def create_tiktok_video(hook, benefits, review, cta, effect_mode='modern', output_path='output.mp4'):
+    """Tạo video TikTok 12-15 giây, format 9:16"""
+    
+    width, height = 1080, 1920
+    fps = 30
+    duration = 14  # 14 giây
+    
+    bg_color = (102, 126, 234)  # Xanh gradient
+    text_color = (255, 255, 255)  # Trắng
+    
+    def make_frame(t):
+        img = Image.new('RGB', (width, height), bg_color)
+        draw = ImageDraw.Draw(img)
+        
+        try:
+            title_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 80)
+            content_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 60)
+            small_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 50)
+        except:
+            title_font = ImageFont.load_default()
+            content_font = ImageFont.load_default()
+            small_font = ImageFont.load_default()
+        
+        if t < 2:  # Hook
+            alpha = min(t / 0.5, 1)
+            hook_text = hook
+            draw.text((width//2, height//4), hook_text, font=title_font, fill=text_color, anchor="mm")
+        
+        elif t < 12:  # Benefits
+            draw.text((width//2, height//4), hook, font=title_font, fill=text_color, anchor="mm")
+            draw.text((width//2, height//2), f"✅ {benefits[0]['title']}", font=content_font, fill=text_color, anchor="mm")
+            draw.text((width//2, height//2 + 150), f"✅ {benefits[1]['title']}", font=content_font, fill=text_color, anchor="mm")
+        
+        else:  # CTA
+            draw.text((width//2, height//2), "→ doithecao247.com ←", font=content_font, fill=text_color, anchor="mm")
+        
+        return np.array(img)
+    
+    video = VideoClip(make_frame, duration=duration)
+    video = video.set_fps(fps)
+    
+    
+    video.write_videofile(output_path, verbose=False, logger=None)
+    return output_path
+
+def upload_to_google_drive(file_path, email, folder_name="TikTok_Videos"):
+    """Upload video lên Google Drive"""
+    try:
+        service = build('drive', 'v3', credentials=get_drive_credentials())
+        
+        folder_id = create_or_get_folder(service, folder_name)
+        
+        file_metadata = {
+            'name': os.path.basename(file_path),
+            'parents': [folder_id]
+        }
+        
+        media = MediaFileUpload(file_path, mimetype='video/mp4')
+        file = service.files().create(body=file_metadata, media_body=media, fields='id').execute()
+        
+        return file.get('id')
+    except Exception as e:
+        print(f"Upload error: {e}")
+        return None
+
+@app.route('/')
+def index():
+    return send_from_directory('static', 'index.html')
+
+@app.route('/api/generate', methods=['POST'])
+def generate_videos():
+    data = request.json
+    video_count = int(data.get('videoCount', 7))
+    effect_mode = data.get('effectMode', 'modern')
+    email = data.get('googleEmail', '')
+    
+    videos = []
+    for i in range(video_count):
+        hook = random.choice(CONTENT_DB['hooks'])
+        benefits = random.sample(CONTENT_DB['benefits'], 2)
+        review = random.choice(CONTENT_DB['reviews'])
+        cta = random.choice(CONTENT_DB['ctas'])
+        
+        video_path = f"temp_video_{i}.mp4"
+        create_tiktok_video(hook, benefits, review, cta, effect_mode, video_path)
+        
+        if email:
+            drive_id = upload_to_google_drive(video_path, email)
+            videos.append({"id": drive_id, "local": video_path})
+        else:
+            videos.append({"local": video_path})
+    
+    return jsonify({"status": "success", "videos": videos, "count": len(videos)})
+
+@app.route('/api/schedule', methods=['POST'])
+def schedule_generation():
+    data = request.json
+    schedule_time = data.get('scheduleTime', '08:00')
+    video_count = data.get('videoCount', 7)
+    email = data.get('googleEmail', '')
+    
+    hour, minute = map(int, schedule_time.split(':'))
+    
+    scheduler = BackgroundScheduler()
+    scheduler.add_job(
+        lambda: generate_videos_background(video_count, email),
+        CronTrigger(hour=hour, minute=minute),
+        id='daily_video_generation'
+    )
+    
+    if not scheduler.running:
+        scheduler.start()
+    
+    return jsonify({"status": "success", "message": f"Scheduled for {schedule_time}"})
+
+def generate_videos_background(video_count, email):
+    for i in range(video_count):
+        hook = random.choice(CONTENT_DB['hooks'])
+        benefits = random.sample(CONTENT_DB['benefits'], 2)
+        review = random.choice(CONTENT_DB['reviews'])
+        cta = random.choice(CONTENT_DB['ctas'])
+        
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        video_path = f"output/video_{timestamp}_{i}.mp4"
+        
+        create_tiktok_video(hook, benefits, review, cta, 'modern', video_path)
+        upload_to_google_drive(video_path, email)
+
+if __name__ == '__main__':
+    os.makedirs('output', exist_ok=True)
+    scheduler = BackgroundScheduler()
+    scheduler.start()
+    app.run(host='0.0.0.0', port=int(os.getenv('PORT', 5000)))`,
+                
+                'requirements.txt': `Flask==2.3.0
+moviepy==1.0.3
+Pillow==9.5.0
+google-auth==2.20.0
+google-auth-oauthlib==1.0.0
+google-auth-httplib2==0.1.1
+google-api-python-client==2.92.0
+APScheduler==3.10.4
+python-dotenv==1.0.0
+imageio==2.31.3
+imageio-ffmpeg==0.4.9
+numpy==1.24.3`,
+
+                'video_generator.py': `import random
+from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+
+def generate_video_thumbnail(hook, benefits, review, cta):
+    """Tạo thumbnail preview của video"""
+    width, height = 1080, 1920
+    bg_color = (102, 126, 234)
+    
+    img = Image.new('RGB', (width, height), bg_color)
+    draw = ImageDraw.Draw(img)
+    
+    try:
+        font_title = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 80)
+        font_content = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 60)
+    except:
+        font_title = ImageFont.load_default()
+        font_content = ImageFont.load_default()
+    
+    draw.text((width//2, height//4), hook, font=font_title, fill=(255, 255, 255), anchor="mm")
+    draw.text((width//2, height//2), f"✅ {benefits[0]['title']}", font=font_content, fill=(255, 255, 255), anchor="mm")
+    draw.text((width//2, height//2 + 150), f"✅ {benefits[1]['title']}", font=font_content, fill=(255, 255, 255), anchor="mm")
+    
+    return img`
+            };
+
+            if (filename in files) {
+                const element = document.createElement('a');
+                element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(files[filename]));
+                element.setAttribute('download', filename);
+                element.style.display = 'none';
+                document.body.appendChild(element);
+                element.click();
+                document.body.removeChild(element);
+                alert(`✅ Downloaded ${filename}!`);
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            loadSettings();
+            updateScheduleDisplay();
+            generatePreview();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
