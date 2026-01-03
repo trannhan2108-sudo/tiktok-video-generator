@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kiến trúc Ứng dụng - TechInvoice Admin</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec6d",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102218",
+                        "card-dark": "#1c2720",
+                        "border-dark": "#3b5445",
+                        "text-dim": "#9db9a8",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #13ec6d;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #13ec6d;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Side Navigation -->
+<aside class="flex w-72 flex-col justify-between border-r border-border-dark bg-[#111814] p-4 hidden lg:flex">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-center mb-6">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-primary/30" data-alt="TechInvoice Logo abstract gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDjfDPE6Plod1BsSUKAPqkXKfmRyXd6NGOYXDOrN_M9YI4ww9xdBLR_WlxqGX9KdJhR28Pym7AaMlMbRAp-gfKD8dAV2gKNnjbvjHzaNnbcCkAd5OT7yBPWPo7Yp8EZyEwcDHkyBO2HseNGu7nTrnzXQ8vYrRdPiOwh1aUn6csV2hL5vBJ1IM51w2L3JVGZOC8ZwDVXyQHLbXv9T7lZ-bcBFyfAfCMb7w1W8jx1PH2QEhYbPDTOtKRxGimHhLsXJNmYAZgS3bT11x4");'></div>
+<h1 class="text-white text-lg font-bold leading-normal tracking-tight">TechInvoice <span class="text-primary font-normal">Admin</span></h1>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-white hover:bg-[#28392f] transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-dim group-hover:text-white">pie_chart</span>
+<p class="text-sm font-medium leading-normal">Tổng quan</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-white hover:bg-[#28392f] transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-dim group-hover:text-white">receipt_long</span>
+<p class="text-sm font-medium leading-normal">Hóa đơn điện tử</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-white hover:bg-[#28392f] transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-dim group-hover:text-white">description</span>
+<p class="text-sm font-medium leading-normal">Bảng kê thuế</p>
+</a>
+<div class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary fill-1">memory</span>
+<p class="text-primary text-sm font-bold leading-normal">Kiến trúc hệ thống</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-white hover:bg-[#28392f] transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-dim group-hover:text-white">settings</span>
+<p class="text-sm font-medium leading-normal">Cài đặt</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-[#1c2720] rounded-lg p-4 border border-border-dark">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">cloud_done</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-text-dim">AMIS Status</span>
+</div>
+<p class="text-sm text-white">Đã kết nối: <span class="text-primary font-mono">amis_prod_v2</span></p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 cursor-pointer hover:opacity-80">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpsuSBieCZRaXzIOBrxqTKQDI8SwmI7rRT71NfOKp-IMGIt89xf-aI6peJf1b0HFByNi6CrQTesMmX7P2cuQcoM50ZC7ZRx8lVLj4ytv3GCjnxx29FIm95mNZjLLz98-Eu5SfegAO8IIB8LkTjspuxpP_r2v0upnWGpP0twVTxdVVtnQ9oqaOGFntGuE3QkzV8lPXGs9VkjIIFoglaR0XrUOno4hU-rVBSCDbQy4TA0yddT0EQIVdZ4Oqru8ZsUbsXz0q3sdE1Li4");'></div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-medium leading-normal">Admin User</p>
+<p class="text-text-dim text-xs font-normal leading-normal">DevOps Lead</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col bg-[#111814] overflow-y-auto h-full relative">
+<!-- Page Header -->
+<header class="w-full px-6 py-8 border-b border-border-dark/50 bg-[#111814]/90 backdrop-blur sticky top-0 z-10">
+<div class="flex flex-wrap justify-between items-end gap-4 max-w-7xl mx-auto">
+<div class="flex flex-col gap-2">
+<h2 class="text-white text-3xl font-black leading-tight tracking-tight">Kiến trúc Hệ thống</h2>
+<div class="flex items-center gap-2 text-text-dim text-sm font-mono">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>System Uptime: 14d 02h 15m 33s</span>
+<span class="mx-2">•</span>
+<span>All Systems Operational</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-[#1c2720] border border-border-dark rounded-lg text-white hover:bg-[#28392f] transition text-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+                            Làm mới
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-background-dark rounded-lg hover:bg-primary/90 transition text-sm font-bold">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                            Triển khai Patch
+                        </button>
+</div>
+</div>
+</header>
+<div class="flex-1 px-6 py-6 max-w-7xl mx-auto w-full flex flex-col gap-6">
+<!-- Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Stat Card 1 -->
+<div class="flex flex-col gap-3 rounded-xl p-5 border border-border-dark bg-card-dark hover:border-primary/50 transition duration-300 group">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-[#28392f] rounded-lg text-white group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">html</span>
+</div>
+<span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/50 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+</div>
+<div>
+<p class="text-text-dim text-sm font-medium">Frontend Web</p>
+<p class="text-white text-2xl font-bold mt-1 font-mono">24ms <span class="text-xs font-sans font-normal text-primary ml-1">Online</span></p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="flex flex-col gap-3 rounded-xl p-5 border border-border-dark bg-card-dark hover:border-primary/50 transition duration-300 group">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-[#28392f] rounded-lg text-white group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">api</span>
+</div>
+<span class="flex h-3 w-3 relative">
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+</div>
+<div>
+<p class="text-text-dim text-sm font-medium">Backend API</p>
+<p class="text-white text-2xl font-bold mt-1 font-mono">68ms <span class="text-xs font-sans font-normal text-primary ml-1">Online</span></p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="flex flex-col gap-3 rounded-xl p-5 border border-border-dark bg-card-dark hover:border-primary/50 transition duration-300 group">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-[#28392f] rounded-lg text-white group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">database</span>
+</div>
+<span class="flex h-3 w-3 relative">
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+</div>
+<div>
+<p class="text-text-dim text-sm font-medium">Database</p>
+<p class="text-white text-2xl font-bold mt-1 font-mono">12ms <span class="text-xs font-sans font-normal text-primary ml-1">Online</span></p>
+</div>
+</div>
+<!-- Stat Card 4 (AMIS) -->
+<div class="flex flex-col gap-3 rounded-xl p-5 border border-border-dark bg-card-dark hover:border-primary/50 transition duration-300 group">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-[#28392f] rounded-lg text-white group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<!-- Connected icon -->
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+</div>
+<div>
+<p class="text-text-dim text-sm font-medium">AMIS Integration</p>
+<p class="text-white text-2xl font-bold mt-1 font-mono">Active <span class="text-xs font-sans font-normal text-text-dim ml-1">Syncing</span></p>
+</div>
+</div>
+</section>
+<!-- Middle Section: Logs & Config -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6 h-full">
+<!-- Left: Logs (Span 2) -->
+<div class="xl:col-span-2 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-white text-xl font-bold">Log Hoạt động</h3>
+<div class="flex gap-2">
+<input class="bg-[#1c2720] border border-border-dark rounded text-sm text-white px-3 py-1.5 focus:border-primary focus:ring-0 placeholder-text-dim/50" placeholder="Tìm kiếm log..." type="text"/>
+<button class="p-1.5 rounded bg-[#1c2720] border border-border-dark text-text-dim hover:text-white">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="w-full overflow-hidden rounded-xl border border-border-dark bg-card-dark flex-1 min-h-[400px]">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-text-dim">
+<thead class="bg-[#111814] text-xs uppercase font-semibold text-white border-b border-border-dark">
+<tr>
+<th class="px-6 py-4">Thời gian</th>
+<th class="px-6 py-4">Người dùng/System</th>
+<th class="px-6 py-4">Hành động</th>
+<th class="px-6 py-4">Module</th>
+<th class="px-6 py-4 text-center">Trạng thái</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-dark/50">
+<tr class="hover:bg-[#28392f]/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs">10:42:15 AM</td>
+<td class="px-6 py-4 font-medium text-white">Admin_01</td>
+<td class="px-6 py-4">Cập nhật cấu hình SMTP</td>
+<td class="px-6 py-4"><span class="inline-flex items-center px-2 py-1 rounded bg-[#28392f] text-xs text-white border border-border-dark">System</span></td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                                                    Thành công
+                                                </span>
+</td>
+</tr>
+<tr class="hover:bg-[#28392f]/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs">10:38:02 AM</td>
+<td class="px-6 py-4 font-medium text-white">System (Auto)</td>
+<td class="px-6 py-4">Đồng bộ dữ liệu AMIS</td>
+<td class="px-6 py-4"><span class="inline-flex items-center px-2 py-1 rounded bg-[#28392f] text-xs text-white border border-border-dark">Integration</span></td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                                                    Thành công
+                                                </span>
+</td>
+</tr>
+<tr class="hover:bg-[#28392f]/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs">09:15:44 AM</td>
+<td class="px-6 py-4 font-medium text-white">User_22</td>
+<td class="px-6 py-4">Xuất báo cáo thuế Q1</td>
+<td class="px-6 py-4"><span class="inline-flex items-center px-2 py-1 rounded bg-[#28392f] text-xs text-white border border-border-dark">Export</span></td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">
+                                                    Đang xử lý
+                                                </span>
+</td>
+</tr>
+<tr class="hover:bg-[#28392f]/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs">08:50:11 AM</td>
+<td class="px-6 py-4 font-medium text-white">System (Auto)</td>
+<td class="px-6 py-4">Backup Database Full</td>
+<td class="px-6 py-4"><span class="inline-flex items-center px-2 py-1 rounded bg-[#28392f] text-xs text-white border border-border-dark">Database</span></td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                                                    Thành công
+                                                </span>
+</td>
+</tr>
+<tr class="hover:bg-[#28392f]/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs">08:30:00 AM</td>
+<td class="px-6 py-4 font-medium text-white">User_05</td>
+<td class="px-6 py-4">Lỗi kết nối API Gateway</td>
+<td class="px-6 py-4"><span class="inline-flex items-center px-2 py-1 rounded bg-[#28392f] text-xs text-white border border-border-dark">Network</span></td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-500 border border-red-500/20">
+                                                    Thất bại
+                                                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-border-dark bg-[#111814] flex justify-between items-center text-xs text-text-dim">
+<span>Hiển thị 5 trên 128 bản ghi</span>
+<div class="flex gap-2">
+<button class="px-2 py-1 rounded border border-border-dark hover:bg-card-dark">Trước</button>
+<button class="px-2 py-1 rounded border border-border-dark hover:bg-card-dark text-white bg-card-dark">1</button>
+<button class="px-2 py-1 rounded border border-border-dark hover:bg-card-dark">2</button>
+<button class="px-2 py-1 rounded border border-border-dark hover:bg-card-dark">3</button>
+<button class="px-2 py-1 rounded border border-border-dark hover:bg-card-dark">Tiếp</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Settings & History -->
+<div class="flex flex-col gap-6">
+<!-- Settings Panel -->
+<div class="flex flex-col gap-4">
+<h3 class="text-white text-xl font-bold">Cài đặt Nâng cao</h3>
+<div class="bg-card-dark border border-border-dark rounded-xl p-5 flex flex-col gap-5">
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-white text-sm font-medium">Chế độ Debug</span>
+<span class="text-text-dim text-xs">Hiển thị lỗi chi tiết trên UI</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-gray-600" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-700 cursor-pointer" for="toggle1"></label>
+</div>
+</div>
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-white text-sm font-medium">Verbose Logging</span>
+<span class="text-text-dim text-xs">Ghi lại toàn bộ payload API</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-gray-600" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-700 cursor-pointer" for="toggle2"></label>
+</div>
+</div>
+<hr class="border-border-dark"/>
+<div class="flex flex-col gap-2">
+<label class="text-white text-sm font-medium">AMIS API Key</label>
+<div class="flex gap-2">
+<input class="bg-[#111814] border border-border-dark rounded-lg text-sm text-text-dim px-3 py-2 w-full font-mono focus:outline-none" disabled="" type="password" value="sk_live_51M..."/>
+<button class="text-text-dim hover:text-white p-2">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full py-2.5 mt-2 rounded-lg bg-red-500/10 text-red-500 border border-red-500/20 text-sm font-medium hover:bg-red-500/20 transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+                                    Xóa Cache Hệ thống
+                                </button>
+</div>
+</div>
+<!-- Update History -->
+<div class="flex flex-col gap-4 flex-1">
+<h3 class="text-white text-xl font-bold">Lịch sử Cập nhật</h3>
+<div class="bg-card-dark border border-border-dark rounded-xl p-0 overflow-hidden flex-1">
+<div class="relative pl-8 pr-4 py-4 space-y-6 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border-dark before:to-transparent">
+<!-- Timeline Item -->
+<div class="relative group">
+<div class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border-2 border-primary bg-[#111814]"></div>
+<div class="flex flex-col gap-1 ml-6">
+<span class="text-primary text-xs font-bold font-mono">v2.4.0 (Current)</span>
+<h4 class="text-white text-sm font-semibold">Tích hợp AMIS Phase 2</h4>
+<p class="text-text-dim text-xs">Cải thiện tốc độ đồng bộ hóa đơn và sửa lỗi cache.</p>
+<span class="text-text-dim text-[10px] mt-1">20 Oct, 2023</span>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative group">
+<div class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border-2 border-border-dark bg-[#111814]"></div>
+<div class="flex flex-col gap-1 ml-6">
+<span class="text-text-dim text-xs font-bold font-mono">v2.3.5</span>
+<h4 class="text-white text-sm font-semibold">Bản vá bảo mật Q3</h4>
+<p class="text-text-dim text-xs">Nâng cấp thư viện core và vá lỗi SQL Injection tiềm ẩn.</p>
+<span class="text-text-dim text-[10px] mt-1">15 Oct, 2023</span>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative group">
+<div class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border-2 border-border-dark bg-[#111814]"></div>
+<div class="flex flex-col gap-1 ml-6">
+<span class="text-text-dim text-xs font-bold font-mono">v2.3.0</span>
+<h4 class="text-white text-sm font-semibold">Giao diện Dashboard mới</h4>
+<p class="text-text-dim text-xs">Cập nhật UI/UX cho màn hình quản trị chính.</p>
+<span class="text-text-dim text-[10px] mt-1">01 Oct, 2023</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

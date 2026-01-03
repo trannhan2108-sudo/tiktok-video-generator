@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dashboard Tổng quan</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#16a34a", // Green 600 - Updated for Green theme
+                        "primary-dark": "#15803d",
+                        "background-light": "#f8fafc", // Slate 50 - Updated for Smoky/Clean look
+                        "background-dark": "#0f172a", // Slate 900 - Updated for Smoky look
+                        "surface-dark": "#1e293b", // Slate 800
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            /* Deep Slate Background */
+            color: #e2e8f0;
+        }
+
+        /* Premium Glassmorphism Cards */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Neon Accents & Gradients */
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-premium:hover {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+            transform: translateY(-1px);
+        }
+
+        /* Custom Input Fields */
+        .input-tech {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-tech:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+            background: rgba(15, 23, 42, 0.8);
+        }
+    </style>
+</head>
+
+<body
+    class="overflow-x-hidden min-h-screen flex flex-col font-display bg-[#0f172a] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]">
+
+    <!-- Top Navigation Bar -->
+    <nav class="glass-panel sticky top-0 z-50 px-6 py-4 flex justify-between items-center border-b border-slate-700/50">
+        <div class="flex items-center gap-3">
+            <div class="p-2 bg-blue-500/10 rounded-lg border border-blue-500/20">
+                <span class="material-symbols-outlined text-blue-400">rocket_launch</span>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight text-white">AUTO<span class="text-blue-500">INVO</span> <span
+                    class="text-xs px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 font-medium">PRO</span></h1>
+        </div>
+        <div class="flex items-center gap-6 text-sm font-medium text-slate-400">
+            <a href="#" class="text-white hover:text-blue-400 transition-colors">Trung tâm điều khiển</a>
+            <a href="#" class="hover:text-blue-400 transition-colors">Lịch sử tải</a>
+            <a href="#" class="hover:text-blue-400 transition-colors">Báo cáo</a>
+            <div class="h-8 w-[1px] bg-slate-700"></div>
+            <div class="flex items-center gap-3">
+                <div
+                    class="size-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-lg shadow-blue-500/20">
+                    AD</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Left Column: Control Center (TCT Connection) -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+
+            <!-- Hero / Status Card -->
+            <div class="glass-panel rounded-2xl p-8 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-32 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none">
+                </div>
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold text-white mb-2">Xin chào, Admin</h2>
+                    <p class="text-slate-400 text-lg mb-6">Hệ thống đã sẵn sàng. Kết nối TCT để đồng bộ dữ liệu hóa đơn
+                        mới nhất.</p>
+
+                    <div class="grid grid-cols-3 gap-4 mb-2">
+                        <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50">
+                            <div class="text-slate-400 text-xs uppercase font-bold tracking-wider mb-1">Trạng thái TCT
+                            </div>
+                            <div class="flex items-center gap-2 text-emerald-400 font-bold">
+                                <span class="relative flex h-2 w-2">
+                                    <span
+                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                </span>
+                                Hoạt động tốt
+                            </div>
+                        </div>
+                        <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50">
+                            <div class="text-slate-400 text-xs uppercase font-bold tracking-wider mb-1">API AMIS</div>
+                            <div class="flex items-center gap-2 text-blue-400 font-bold">
+                                <span class="material-symbols-outlined text-[16px]">cloud_sync</span>
+                                Đã liên kết
+                            </div>
+                        </div>
+                        <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50">
+                            <div class="text-slate-400 text-xs uppercase font-bold tracking-wider mb-1">Phiên làm việc
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-200 font-bold">
+                                00:00:00
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Action: Batch Download Config -->
+            <div class="glass-panel rounded-2xl p-0 overflow-hidden border-t-2 border-t-blue-500">
+                <div class="bg-slate-800/40 p-4 border-b border-slate-700/50 flex justify-between items-center">
+                    <h3 class="font-bold text-white flex items-center gap-2">
+                        <span class="material-symbols-outlined text-blue-500">download_for_offline</span>
+                        Tác vụ Tải Hóa Đơn
+                    </h3>
+                    <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded border border-blue-500/20">Batch
+                        Processing</span>
+                </div>
+
+                <div class="p-6 md:p-8">
+                    <form id="tctForm" onsubmit="startDownload(event)" class="flex flex-col gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <label class="text-sm font-medium text-slate-300">Thông tin xác thực TCT</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="material-symbols-outlined text-slate-500">fingerprint</span>
+                                    </div>
+                                    <input type="text" name="tax_code" required
+                                        class="input-tech w-full rounded-xl py-3 pl-10 pr-4 outline-none"
+                                        placeholder="Mã số thuế doanh nghiệp">
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="material-symbols-outlined text-slate-500">person</span>
+                                    </div>
+                                    <input type="text" name="username" required
+                                        class="input-tech w-full rounded-xl py-3 pl-10 pr-4 outline-none"
+                                        placeholder="Tên đăng nhập (QL)">
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="material-symbols-outlined text-slate-500">key</span>
+                                    </div>
+                                    <input type="password" name="password" required
+                                        class="input-tech w-full rounded-xl py-3 pl-10 pr-4 outline-none"
+                                        placeholder="Mật khẩu truy cập">
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 flex flex-col">
+                                <label class="text-sm font-medium text-slate-300">Phạm vi dữ liệu</label>
+                                <div
+                                    class="bg-slate-800/30 rounded-xl p-4 border border-slate-700/50 flex flex-col gap-4 flex-1">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="text-xs text-slate-500 mb-1 block">Từ ngày</label>
+                                            <input type="date" name="from_date" required
+                                                class="input-tech w-full rounded-lg py-2 px-3 text-sm">
+                                        </div>
+                                        <div>
+                                            <label class="text-xs text-slate-500 mb-1 block">Đến ngày</label>
+                                            <input type="date" name="to_date" required
+                                                class="input-tech w-full rounded-lg py-2 px-3 text-sm">
+                                        </div>
+                                    </div>
+
+                                    <div class="flex-1 flex flex-col justify-end gap-2">
+                                        <div
+                                            class="flex items-center justify-between text-sm p-2 rounded hover:bg-slate-700/30 transition-colors cursor-pointer border border-transparent hover:border-slate-600/50">
+                                            <div class="flex items-center gap-2 text-slate-300">
+                                                <input type="checkbox" checked
+                                                    class="rounded bg-slate-700 border-slate-600 text-blue-500 focus:ring-0">
+                                                <span>Tải XML gốc</span>
+                                            </div>
+                                            <span class="text-xs text-slate-500">Bắt buộc</span>
+                                        </div>
+                                        <div
+                                            class="flex items-center justify-between text-sm p-2 rounded hover:bg-slate-700/30 transition-colors cursor-pointer border border-transparent hover:border-slate-600/50">
+                                            <div class="flex items-center gap-2 text-slate-300">
+                                                <input type="checkbox" checked
+                                                    class="rounded bg-slate-700 border-slate-600 text-blue-500 focus:ring-0">
+                                                <span>Tải bản thể hiện (PDF)</span>
+                                            </div>
+                                            <span class="text-xs text-slate-500">Khuyên dùng</span>
+                                        </div>
+                                        <div
+                                            class="flex items-center justify-between text-sm p-2 rounded hover:bg-slate-700/30 transition-colors cursor-pointer border border-transparent hover:border-slate-600/50">
+                                            <div class="flex items-center gap-2 text-slate-300">
+                                                <input type="checkbox" checked
+                                                    class="rounded bg-slate-700 border-slate-600 text-blue-500 focus:ring-0">
+                                                <span>Tạo Bảng kê Excel</span>
+                                            </div>
+                                            <span class="text-xs text-emerald-500 font-bold">New</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Section -->
+                        <div id="progressArea"
+                            class="hidden mt-4 bg-slate-900/50 rounded-xl p-4 border border-slate-800 animate-pulse">
+                            <div class="flex justify-between items-center mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500"></div>
+                                    <span class="text-sm font-medium text-blue-400" id="statusText">Đang khởi tạo kết
+                                        nối an toàn...</span>
+                                </div>
+                                <span class="text-sm font-bold text-white font-mono" id="progressPercent">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                                <div id="progressBar"
+                                    class="bg-gradient-to-r from-blue-500 to-indigo-500 h-1.5 rounded-full transition-all duration-300 shadow-[0_0_10px_rgba(59,130,246,0.5)]"
+                                    style="width: 0%"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-slate-500 mt-2 font-mono">
+                                <span>SESSION_ID: <span class="text-slate-400">#8X92-INIT</span></span>
+                                <span>LATENCY: <span class="text-emerald-500">24ms</span></span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex items-center justify-end gap-4 border-t border-slate-700/50 mt-2">
+                            <button type="button"
+                                class="px-6 py-3 rounded-xl text-sm font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">Thiết
+                                lập nâng cao</button>
+                            <button type="submit"
+                                class="btn-premium px-8 py-3 rounded-xl text-white font-bold text-sm tracking-wide flex items-center gap-2 group transition-all">
+                                <span>KHỞI CHẠY TIẾN TRÌNH</span>
+                                <span
+                                    class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Result Grid (Placeholder) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div
+                    class="glass-panel p-6 rounded-2xl flex items-start gap-4 hover:bg-slate-800/40 transition-colors cursor-pointer">
+                    <div class="p-3 rounded-xl bg-purple-500/10 text-purple-400">
+                        <span class="material-symbols-outlined text-3xl">folder_zip</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-lg">Kho Dữ Liệu</h4>
+                        <p class="text-slate-400 text-sm mt-1">Truy cập thư mục chứa XML và PDF đã tải về, được sắp xếp
+                            theo ngày.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass-panel p-6 rounded-2xl flex items-start gap-4 hover:bg-slate-800/40 transition-colors cursor-pointer">
+                    <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400">
+                        <span class="material-symbols-outlined text-3xl">table_view</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-lg">Xuất Báo Cáo</h4>
+                        <p class="text-slate-400 text-sm mt-1">Xem và chỉnh sửa file Excel tổng hợp trước khi nhập liệu
+                            vào phần mềm.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Live Analytics -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+            <div class="glass-panel rounded-2xl p-6 h-full border-l-2 border-l-indigo-500">
+                <h3 class="font-bold text-white mb-6 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-indigo-500">analytics</span>
+                    Tổng Quan Dữ Liệu
+                </h3>
+
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-400">Tổng hóa đơn (Tháng này)</span>
+                        </div>
+                        <div class="text-3xl font-black text-white tracking-tight" id="totalInvoices">...</div>
+                        <div class="w-full bg-slate-800 h-1 mt-3 rounded-full overflow-hidden">
+                            <div class="bg-indigo-500 h-full w-[65%]"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-400">Doanh thu ước tính</span>
+                            <span class="text-emerald-400 text-xs font-bold">+12%</span>
+                        </div>
+                        <div class="text-2xl font-bold text-white tracking-tight" id="totalRevenue">...</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50 mt-4">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="size-2 rounded-full bg-red-500 animate-pulse"></div>
+                            <span class="text-xs font-bold text-slate-300 uppercase">Cảnh báo rủi ro</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400 text-sm">Hóa đơn sai thông tin</span>
+                            <span class="text-red-400 font-bold" id="riskCount">...</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-700/50">
+                        <h4 class="text-sm font-bold text-slate-300 mb-4">Nhật ký hoạt động</h4>
+                        <div class="space-y-4 text-xs font-mono text-slate-500">
+                            <div class="flex gap-3">
+                                <span class="text-slate-600">10:42:01</span>
+                                <span class="text-slate-400">System initialization complete</span>
+                            </div>
+                            <div class="flex gap-3">
+                                <span class="text-slate-600">10:42:05</span>
+                                <span class="text-slate-400">Connected to local database</span>
+                            </div>
+                            <div class="flex gap-3">
+                                <span class="text-slate-600">10:45:00</span>
+                                <span class="text-blue-400">Waiting for user command...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Set default dates
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelector('input[name="to_date"]').value = today;
+
+        const lastMonth = new Date();
+        lastMonth.setMonth(lastMonth.getMonth() - 1);
+        document.querySelector('input[name="from_date"]').value = lastMonth.toISOString().split('T')[0];
+
+        async function startDownload(event) {
+            event.preventDefault();
+            const form = document.getElementById('tctForm');
+            const formData = new FormData(form);
+            const progressArea = document.getElementById('progressArea');
+            const statusText = document.getElementById('statusText');
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+
+            progressArea.classList.remove('hidden');
+            statusText.innerText = "Đang thiết lập môi trường Headless Browser...";
+            progressBar.style.width = "5%";
+            progressPercent.innerText = "5%";
+
+            try {
+                const response = await fetch('/invoices/fetch/start', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (data.status === 'initiated') {
+                    // Simulation of complex process
+                    const steps = [
+                        { pct: 15, msg: "Đang kêt nối thuedientu.gdt.gov.vn..." },
+                        { pct: 30, msg: "Đang xác thực bảo mật & Captcha..." },
+                        { pct: 45, msg: "Đang truy xuất danh sách hóa đơn..." },
+                        { pct: 60, msg: "Tìm thấy 150 hóa đơn. Bắt đầu tải XML..." },
+                        { pct: 80, msg: "Đang tải bản thể hiện PDF..." },
+                        { pct: 90, msg: "Đang tổng hợp Excel báo cáo..." },
+                        { pct: 100, msg: "Hoàn tất! Dữ liệu đã sẵn sàng." },
+                    ];
+
+                    for (let i = 0; i < steps.length; i++) {
+                        await new Promise(r => setTimeout(r, 1500));
+                        progressBar.style.width = steps[i].pct + "%";
+                        statusText.innerText = steps[i].msg;
+                        progressPercent.innerText = steps[i].pct + "%";
+                    }
+
+                } else {
+                    statusText.innerText = "Lỗi: " + data.message;
+                    statusText.classList.add("text-red-500");
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                statusText.innerText = "Lỗi truy cập máy chủ nội bộ";
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch('/invoices/dashboard/stats');
+                const data = await response.json();
+
+                document.getElementById('totalInvoices').innerText = data.total_invoices;
+                document.getElementById('riskCount').innerText = data.risk_count;
+                document.getElementById('totalRevenue').innerText = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(data.total_revenue);
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        loadStats();
+    </script>
+</body>
+
+</html>

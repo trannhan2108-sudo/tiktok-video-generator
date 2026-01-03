@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+jinja2
+python-multipart
+pydantic
+requests
+selenium
+webdriver-manager
+openpyxl
+pandas

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý Người dùng &amp; Quyền hạn - AMIS Kế toán</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec13",
+                        "primary-hover": "#0fb90f",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#111811",
+                        "surface-dark": "#1c271c",
+                        "border-dark": "#3b543b",
+                        "text-secondary": "#9db99d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark mode feeling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111811; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b543b; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a6a4a; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden h-screen flex">
+<!-- Sidebar -->
+<aside class="w-64 bg-[#111811] border-r border-border-dark flex flex-col h-full shrink-0 z-20">
+<div class="p-4 border-b border-border-dark flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full h-10 w-10 shrink-0 border border-border-dark" data-alt="MISA AMIS logo green abstract" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBO3zRyAwgT03yOqkyeTMoOjor1xHiYzu4Te-1rQxC3AqKNKCRH0W576lT0TNrppXjfh5NwWBMx_MBow7FbAxFLvfc5wbh1Qwz1ExpPOzLPhpBGbJkePzAag0CnbSuRc4FHuYQBMLp4ukuPTrdoNLLheJqkHmNeM2cpfmQRHW3cMIdvNRskc7UnZR98UNiFRm8ImGGtA8bLfWc6jP2gmmBwuh0yS1ZdkVLhouPyMY-hDE-zkE7vEmErT1jdImLxG5D9GlB6-9F_vPc");'></div>
+<div class="flex flex-col overflow-hidden">
+<h1 class="text-white text-base font-bold leading-tight truncate">AMIS Kế toán</h1>
+<p class="text-text-secondary text-xs font-normal truncate">Công ty CP MISA</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-4 px-2 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-white hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="text-sm font-medium">Tổng quan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-white hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+<span class="text-sm font-medium">Hóa đơn điện tử</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-white hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]">article</span>
+<span class="text-sm font-medium">Bảng kê thuế</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-white hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]">analytics</span>
+<span class="text-sm font-medium">Báo cáo</span>
+</a>
+<div class="my-2 border-t border-border-dark mx-3"></div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-dark text-white shadow-sm border border-border-dark/50" href="#">
+<span class="material-symbols-outlined text-[24px] text-primary">settings_account_box</span>
+<span class="text-sm font-bold">Quản lý người dùng</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-white hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-sm font-medium">Thiết lập hệ thống</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-dark">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-dark border border-border-dark cursor-pointer hover:border-primary/50 transition-colors">
+<div class="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">AD</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white">Admin System</span>
+<span class="text-[10px] text-text-secondary">admin@misa.vn</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full relative overflow-hidden bg-[#0c120c]">
+<!-- Header Image / Top Bar -->
+<header class="shrink-0 bg-surface-dark border-b border-border-dark px-6 py-4 flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-sm text-text-secondary mb-1">
+<span class="hover:text-white cursor-pointer transition-colors">Hệ thống</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-white font-medium">Quản lý người dùng</span>
+</div>
+<h2 class="text-2xl font-bold text-white tracking-tight">Người dùng &amp; Phân quyền</h2>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center h-10 w-10 rounded-full hover:bg-white/5 text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center h-10 w-10 rounded-full hover:bg-white/5 text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Tabs & Toolbar -->
+<div class="px-6 py-4 flex flex-col gap-4">
+<!-- Tabs -->
+<div class="border-b border-border-dark flex gap-8">
+<button class="pb-3 border-b-2 border-primary text-primary font-bold text-sm px-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">group</span>
+                    Danh sách người dùng
+                </button>
+<button class="pb-3 border-b-2 border-transparent text-text-secondary hover:text-white font-medium text-sm px-1 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+                    Vai trò &amp; Quyền hạn
+                </button>
+<button class="pb-3 border-b-2 border-transparent text-text-secondary hover:text-white font-medium text-sm px-1 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                    Nhật ký truy cập
+                </button>
+</div>
+<!-- Toolbar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mt-2">
+<div class="flex flex-1 items-center gap-3 max-w-2xl">
+<div class="relative flex-1 max-w-xs">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary material-symbols-outlined text-[20px]">search</span>
+<input class="w-full bg-surface-dark border border-border-dark rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-text-secondary focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Tìm theo tên, email..." type="text"/>
+</div>
+<div class="relative w-48 hidden lg:block">
+<select class="w-full bg-surface-dark border border-border-dark rounded-lg pl-3 pr-8 py-2.5 text-sm text-white focus:ring-1 focus:ring-primary focus:border-primary appearance-none outline-none cursor-pointer">
+<option>Tất cả phòng ban</option>
+<option>Phòng Kế toán</option>
+<option>Phòng Kinh doanh</option>
+<option>Ban Giám đốc</option>
+</select>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary material-symbols-outlined text-[20px] pointer-events-none">expand_more</span>
+</div>
+<button class="flex items-center justify-center p-2.5 rounded-lg border border-border-dark bg-surface-dark text-text-secondary hover:text-white hover:border-primary/50 transition-colors" title="Bộ lọc nâng cao">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border-dark text-white hover:bg-surface-dark transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">file_upload</span>
+                        Nhập khẩu
+                    </button>
+<button class="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border-dark text-white hover:bg-surface-dark transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+                        Xuất khẩu
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-black font-bold text-sm transition-colors shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Thêm mới
+                    </button>
+</div>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="flex-1 overflow-auto px-6 pb-6">
+<div class="bg-surface-dark border border-border-dark rounded-xl overflow-hidden shadow-xl min-w-[800px]">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#161f16] border-b border-border-dark">
+<th class="p-4 w-12 text-center">
+<input class="rounded border-border-dark bg-[#111811] text-primary focus:ring-0 focus:ring-offset-0 cursor-pointer h-4 w-4" type="checkbox"/>
+</th>
+<th class="p-4 text-xs font-semibold uppercase text-text-secondary tracking-wider w-64">Họ và tên</th>
+<th class="p-4 text-xs font-semibold uppercase text-text-secondary tracking-wider">Vai trò</th>
+<th class="p-4 text-xs font-semibold uppercase text-text-secondary tracking-wider">Phòng ban</th>
+<th class="p-4 text-xs font-semibold uppercase text-text-secondary tracking-wider">Trạng thái</th>
+<th class="p-4 text-xs font-semibold uppercase text-text-secondary tracking-wider">Lần đăng nhập cuối</th>
+<th class="p-4 w-20 text-center"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-dark/50">
+<!-- Row 1 -->
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-border-dark bg-[#111811] text-primary focus:ring-0 focus:ring-offset-0 cursor-pointer h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 rounded-full bg-blue-900/40 text-blue-400 flex items-center justify-center font-bold text-xs border border-blue-900/50">NM</div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white group-hover:text-primary transition-colors">Nguyễn Văn Minh</span>
+<span class="text-xs text-text-secondary">minh.nv@misa.vn</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 rounded text-xs font-medium bg-[#13ec13]/10 text-[#13ec13] border border-[#13ec13]/20">Quản trị hệ thống</span>
+</td>
+<td class="p-4 text-sm text-white">Ban Giám đốc</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-sm text-white">Đang hoạt động</span>
+</div>
+</td>
+<td class="p-4 text-sm text-text-secondary">Vừa xong</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-white" title="Chỉnh sửa">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-red-400" title="Xóa">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-border-dark bg-[#111811] text-primary focus:ring-0 focus:ring-offset-0 cursor-pointer h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full h-9 w-9 border border-border-dark" data-alt="Portrait of a female employee" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDKUTIQPb5utFkQoF9eUBUxKLrMw2GsO_VnGjFZSHn59Z2YpamUmM2UfxuII7QRJL-yrimCRAldgAg4z0p6gyrWz6nIBZy5nk9Gu5aGwRluo6OiBPWXiwLyvGhfeaamrsVG0CcyGSMiIvhV6YiHKTCqG4fabVusxzeS-8hkzL6cL5U86od4jt7qeEefDTs3CGZ0eAurDUWXHgYP9zVcqxPoC9ULkuBty3BCpSHQ6fpgm-_B1U_lKlC_6hxlDUK69QLfmThD_mf5SZ0");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white group-hover:text-primary transition-colors">Trần Thị Hương</span>
+<span class="text-xs text-text-secondary">huong.tt@misa.vn</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 rounded text-xs font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20">Kế toán trưởng</span>
+</td>
+<td class="p-4 text-sm text-white">Phòng Kế toán</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+<span class="text-sm text-white">Đang hoạt động</span>
+</div>
+</td>
+<td class="p-4 text-sm text-text-secondary">15 phút trước</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-white" title="Chỉnh sửa">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-red-400" title="Xóa">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-border-dark bg-[#111811] text-primary focus:ring-0 focus:ring-offset-0 cursor-pointer h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 rounded-full bg-orange-900/40 text-orange-400 flex items-center justify-center font-bold text-xs border border-orange-900/50">LH</div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white group-hover:text-primary transition-colors">Lê Hoàng Nam</span>
+<span class="text-xs text-text-secondary">nam.lh@misa.vn</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 rounded text-xs font-medium bg-white/5 text-white border border-white/10">Kế toán viên</span>
+</td>
+<td class="p-4 text-sm text-white">Phòng Kế toán</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-gray-500"></span>
+<span class="text-sm text-text-secondary">Ngoại tuyến</span>
+</div>
+</td>
+<td class="p-4 text-sm text-text-secondary">2 ngày trước</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-white" title="Chỉnh sửa">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-red-400" title="Xóa">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-border-dark bg-[#111811] text-primary focus:ring-0 focus:ring-offset-0 cursor-pointer h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full h-9 w-9 border border-border-dark" data-alt="Portrait of a male employee" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLqws9mLTEguB3Aj-8dWdAiqCQiIs3G0Bk4ioFN23kxRi0yQN29liWHZB6yAtSw_ubkUqRyAsoBaG3Jr8bXd7yZjTyz7Cib0ZzJV00CzaP0DJiG2ODbDPg6DL45mPi_7zNTRVgBXlgPQd_uEoYjIFUDwcEHqjzy4wHzDKnROQPJQ7OmII-lX7BtgBCKsKZZDp_vJ6upqyUdI6ulcDBqCWRno8gXUehM8vh9sgkKMCV2ftxTJUXT0Rz5MVh1EOAwc9uYwayN3CVjWk");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white group-hover:text-primary transition-colors">Phạm Quốc Hưng</span>
+<span class="text-xs text-text-secondary">hung.pq@misa.vn</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 rounded text-xs font-medium bg-white/5 text-white border border-white/10">Nhân viên bán hàng</span>
+</td>
+<td class="p-4 text-sm text-white">Phòng Kinh doanh</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-gray-500"></span>
+<span class="text-sm text-text-secondary">Đã khóa</span>
+</div>
+</td>
+<td class="p-4 text-sm text-text-secondary">--</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-white" title="Chỉnh sửa">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-red-400" title="Xóa">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-border-dark bg-[#111811] text-primary focus:ring-0 focus:ring-offset-0 cursor-pointer h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 rounded-full bg-teal-900/40 text-teal-400 flex items-center justify-center font-bold text-xs border border-teal-900/50">VT</div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white group-hover:text-primary transition-colors">Vũ Thị Thanh</span>
+<span class="text-xs text-text-secondary">thanh.vt@misa.vn</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 rounded text-xs font-medium bg-white/5 text-white border border-white/10">Kế toán kho</span>
+</td>
+<td class="p-4 text-sm text-white">Phòng Kế toán</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+<span class="text-sm text-white">Đang hoạt động</span>
+</div>
+</td>
+<td class="p-4 text-sm text-text-secondary">3 giờ trước</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-white" title="Chỉnh sửa">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 rounded hover:bg-white/10 text-text-secondary hover:text-red-400" title="Xóa">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-4 py-3 border-t border-border-dark flex items-center justify-between bg-[#161f16]">
+<div class="text-sm text-text-secondary">
+                        Hiển thị <span class="text-white font-medium">1-5</span> trên <span class="text-white font-medium">48</span> bản ghi
+                    </div>
+<div class="flex items-center gap-1">
+<button class="h-8 w-8 flex items-center justify-center rounded hover:bg-white/10 text-text-secondary disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="h-8 w-8 flex items-center justify-center rounded bg-primary text-black font-bold text-sm">1</button>
+<button class="h-8 w-8 flex items-center justify-center rounded hover:bg-white/10 text-text-secondary text-sm">2</button>
+<button class="h-8 w-8 flex items-center justify-center rounded hover:bg-white/10 text-text-secondary text-sm">3</button>
+<span class="text-text-secondary px-1">...</span>
+<button class="h-8 w-8 flex items-center justify-center rounded hover:bg-white/10 text-text-secondary text-sm">10</button>
+<button class="h-8 w-8 flex items-center justify-center rounded hover:bg-white/10 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add User Modal (Simulated as positioned absolute overlay for single page demo) -->
+<div class="absolute inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+<!-- Hidden by default, would toggle 'hidden' class -->
+</div>
+<!-- Right Side Panel / Detailed Context (Example of complex permission config view) -->
+<div class="hidden">
+<!-- This would be shown if user clicks on a user row or "Edit" -->
+</div>
+</main>
+<!-- Floating Action Button for Mobile (Optional, currently desktop focused) -->
+<!-- <button class="fixed bottom-6 right-6 h-14 w-14 rounded-full bg-primary text-black shadow-xl flex items-center justify-center md:hidden z-40">
+        <span class="material-symbols-outlined text-[28px]">add</span>
+    </button> -->
+</body></html>

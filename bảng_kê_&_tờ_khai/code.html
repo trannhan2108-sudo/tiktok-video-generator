@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bảng kê &amp; Tờ khai - Tax Manager Pro</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#15803d", // Green 700
+                        "primary-hover": "#166534", // Green 800
+                        "background-light": "#f3f4f6", // Gray 100
+                        "background-dark": "#101922",
+                        "surface-dark": "#1c242c",
+                        "border-dark": "#2a3441",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101922; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a3441; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4754; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden min-h-screen flex flex-col">
+<header class="sticky top-0 z-30 flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark bg-white dark:bg-surface-dark px-6 py-3 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary">
+<svg class="h-full w-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] dark:text-white text-slate-900">Tax Manager Pro</h2>
+<div class="h-6 w-px bg-slate-200 dark:bg-border-dark mx-2"></div>
+<nav class="hidden md:flex gap-6 text-sm font-medium">
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Hóa đơn</a>
+<a class="text-primary font-bold" href="#">Thuế &amp; Tờ khai</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Báo cáo</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-primary text-white text-sm font-medium hover:bg-primary-hover transition-colors gap-2">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+<span class="truncate">Đồng bộ AMIS</span>
+</button>
+<div class="relative group">
+<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors gap-2">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="truncate">Xuất khẩu</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<div class="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-lg shadow-lg hidden group-hover:block z-50">
+<a class="block px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" href="#">Excel mẫu 01-1/HT</a>
+<a class="block px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" href="#">Excel mẫu 01-2/GTGT</a>
+<a class="block px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" href="#">XML Tờ khai</a>
+</div>
+</div>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-200 dark:bg-border-dark mx-1"></div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 ring-2 ring-slate-100 dark:ring-border-dark" data-alt="Avatar of current user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJoTHDycNcGf-eq8U3fr5UYC8MVBpjg2CbLn5HCNjC--bSiGY6_atq2xUQ7g1YdhKRLG5bHkUDJYL1xQwM4pXhiEfARL3M6BKBHS4B8xSk26niBVaXN_qf6N_8RJiADtbLaJeA4eH-frt3NzfTbpk2vKAUo-fdK6HGalLzCiSAztFjD6c6riTxteJN6pXEHe8fNW6tetuMF8AA8XTa1d0OXzRYJUxxvmQeKGPVSylLo1XinsOaHCYsd0tQ5diK-wS9o70-KN1hgSc");'></div>
+</div>
+</header>
+<main class="flex-1 flex flex-col p-6 max-w-[1600px] w-full mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<span>Trang chủ</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Thuế</span>
+</div>
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Bảng kê &amp; Tờ khai GTGT</h1>
+<p class="text-slate-500 dark:text-slate-400">Quản lý số liệu mua vào, bán ra và tờ khai thuế theo kỳ.</p>
+</div>
+<div class="flex items-center gap-3 bg-white dark:bg-surface-dark p-1.5 rounded-lg border border-slate-200 dark:border-border-dark shadow-sm">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400 px-2">Kỳ tính thuế:</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 text-sm font-medium rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">Tháng</button>
+<button class="px-3 py-1.5 text-sm font-bold rounded bg-green-50 dark:bg-green-900/20 text-primary shadow-sm">Quý</button>
+</div>
+<div class="h-5 w-px bg-slate-200 dark:bg-border-dark"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded">
+<span>Quý 4/2023</span>
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Tổng hóa đơn</p>
+<div class="p-1.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">227</p>
+<div class="flex items-center gap-1 mt-1 text-xs text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+12% so với kỳ trước</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Doanh số chưa thuế</p>
+<div class="p-1.5 bg-emerald-50 dark:bg-emerald-900/20 rounded text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[20px]">attach_money</span>
+</div>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">2,450,000,000</p>
+<p class="mt-1 text-xs text-slate-500 dark:text-slate-500">VNĐ</p>
+</div>
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Tổng thuế đầu vào</p>
+<div class="p-1.5 bg-orange-50 dark:bg-orange-900/20 rounded text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[20px]">input</span>
+</div>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">185,000,000</p>
+<p class="mt-1 text-xs text-slate-500 dark:text-slate-500">VNĐ</p>
+</div>
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Thuế phải nộp</p>
+<div class="p-1.5 bg-red-50 dark:bg-red-900/20 rounded text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">60,000,000</p>
+<p class="mt-1 text-xs text-slate-500 dark:text-slate-500">VNĐ (Dự kiến)</p>
+</div>
+</div>
+<div class="flex flex-col flex-1 bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm overflow-hidden">
+<div class="border-b border-slate-200 dark:border-border-dark px-6 pt-4 flex items-center justify-between bg-slate-50/50 dark:bg-surface-dark">
+<div class="flex gap-8">
+<a class="group flex items-center gap-2 border-b-[3px] border-transparent pb-4 text-slate-500 dark:text-slate-400 hover:text-primary transition-all" href="#">
+<span class="text-sm font-bold">Bảng kê Mua vào</span>
+<span class="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 group-hover:bg-primary/10 group-hover:text-primary">142</span>
+</a>
+<a class="group flex items-center gap-2 border-b-[3px] border-primary pb-4 text-primary transition-all" href="#">
+<span class="text-sm font-bold">Bảng kê Bán ra</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-xs font-semibold text-primary">85</span>
+</a>
+<a class="group flex items-center gap-2 border-b-[3px] border-transparent pb-4 text-slate-500 dark:text-slate-400 hover:text-primary transition-all" href="#">
+<span class="text-sm font-bold">Tờ khai GTGT</span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/30 text-xs font-semibold text-amber-700 dark:text-amber-400 group-hover:bg-amber-100 group-hover:text-amber-700">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Nháp
+                    </span>
+</a>
+</div>
+<div class="flex items-center gap-3 pb-3">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-[18px]">search</span>
+<input class="h-9 w-64 pl-9 pr-4 rounded-lg bg-white dark:bg-[#111418] border border-slate-200 dark:border-border-dark text-sm focus:border-primary focus:ring-1 focus:ring-primary placeholder-slate-400 dark:text-white" placeholder="Tìm kiếm hóa đơn..." type="text"/>
+</div>
+<button class="flex items-center justify-center h-9 px-3 rounded-lg border border-slate-200 dark:border-border-dark text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors gap-2 text-sm font-medium">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>Bộ lọc</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-auto bg-white dark:bg-[#111418]">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 z-10 bg-slate-50 dark:bg-surface-dark border-b border-slate-200 dark:border-border-dark shadow-sm">
+<tr>
+<th class="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 w-12 text-center">
+<input class="rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Ngày lập</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Số hóa đơn</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Mã số thuế</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 w-1/4">Người mua</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right whitespace-nowrap">Doanh số chưa thuế</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right whitespace-nowrap">Thuế GTGT</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-center w-32">Trạng thái</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 w-10"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-border-dark text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<input class="rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap">15/10/2023</td>
+<td class="px-4 py-4 font-medium text-primary hover:underline whitespace-nowrap">001235</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap font-mono text-xs">0101234567</td>
+<td class="px-4 py-4 text-slate-900 dark:text-white font-medium truncate max-w-[200px]" title="Công ty TNHH Thương mại Dịch vụ ABC">Công ty TNHH Thương mại Dịch vụ ABC</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">150,000,000</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">15,000,000</td>
+<td class="px-4 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                            Hợp lệ
+                        </span>
+</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<input class="rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap">16/10/2023</td>
+<td class="px-4 py-4 font-medium text-primary hover:underline whitespace-nowrap">001236</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap font-mono text-xs">0109876543</td>
+<td class="px-4 py-4 text-slate-900 dark:text-white font-medium truncate max-w-[200px]" title="Tập đoàn Công nghệ XYZ">Tập đoàn Công nghệ XYZ</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">50,000,000</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">5,000,000</td>
+<td class="px-4 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                            Hợp lệ
+                        </span>
+</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="bg-red-50/50 dark:bg-red-900/10 hover:bg-red-100/50 dark:hover:bg-red-900/20 transition-colors group cursor-pointer border-l-2 border-l-red-500">
+<td class="px-6 py-4 text-center">
+<input class="rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap">18/10/2023</td>
+<td class="px-4 py-4 font-medium text-primary hover:underline whitespace-nowrap">001238</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap font-mono text-xs">0105555555</td>
+<td class="px-4 py-4 text-slate-900 dark:text-white font-medium truncate max-w-[200px]" title="Công ty Vận tải Biển Đông">Công ty Vận tải Biển Đông</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">20,000,000</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">2,000,000</td>
+<td class="px-4 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                            Sai MST
+                        </span>
+</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<input class="rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap">20/10/2023</td>
+<td class="px-4 py-4 font-medium text-primary hover:underline whitespace-nowrap">001240</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap font-mono text-xs">0102222222</td>
+<td class="px-4 py-4 text-slate-900 dark:text-white font-medium truncate max-w-[200px]" title="Tập đoàn Hòa Phát">Tập đoàn Hòa Phát</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">200,000,000</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">20,000,000</td>
+<td class="px-4 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                            Hợp lệ
+                        </span>
+</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<input class="rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap">25/10/2023</td>
+<td class="px-4 py-4 font-medium text-primary hover:underline whitespace-nowrap">001245</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap font-mono text-xs">0104444444</td>
+<td class="px-4 py-4 text-slate-900 dark:text-white font-medium truncate max-w-[200px]" title="Viễn thông A">Viễn thông A</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">5,000,000</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-mono">500,000</td>
+<td class="px-4 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400 gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                            Thiếu tin
+                        </span>
+</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-slate-50 dark:bg-surface-dark border-t border-slate-200 dark:border-border-dark p-4 px-6 flex items-center justify-between z-20">
+<div class="text-sm text-slate-500 dark:text-slate-400">
+                Đang hiển thị <span class="font-medium text-slate-900 dark:text-white">5</span> / <span class="font-medium text-slate-900 dark:text-white">85</span> hóa đơn
+            </div>
+<div class="flex items-center gap-8">
+<div class="flex flex-col items-end">
+<span class="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Tổng doanh số</span>
+<span class="text-lg font-bold font-mono text-slate-900 dark:text-white">425,000,000</span>
+</div>
+<div class="h-8 w-px bg-slate-200 dark:bg-border-dark"></div>
+<div class="flex flex-col items-end">
+<span class="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Tổng thuế GTGT</span>
+<span class="text-lg font-bold font-mono text-primary">42,500,000</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex flex-col gap-4">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">Tờ khai GTGT nháp</h3>
+<div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-6 overflow-hidden">
+<div class="grid grid-cols-12 gap-4 text-sm font-medium text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-border-dark pb-3 mb-3">
+<div class="col-span-1">Mã chỉ tiêu</div>
+<div class="col-span-5">Tên chỉ tiêu</div>
+<div class="col-span-3 text-right">Giá trị HHDV</div>
+<div class="col-span-3 text-right">Thuế GTGT</div>
+</div>
+<div class="py-2 text-primary font-bold uppercase text-xs tracking-wider mb-2">[I] Hàng hóa dịch vụ mua vào</div>
+<div class="grid grid-cols-12 gap-4 py-3 items-center border-b border-slate-100 dark:border-slate-800">
+<div class="col-span-1 font-mono text-slate-500">[23]</div>
+<div class="col-span-5 text-slate-900 dark:text-white">Giá trị và thuế GTGT của HHDV mua vào</div>
+<div class="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300">2,450,000,000</div>
+<div class="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300">245,000,000</div>
+</div>
+<div class="grid grid-cols-12 gap-4 py-3 items-center border-b border-slate-100 dark:border-slate-800">
+<div class="col-span-1 font-mono text-slate-500">[24]</div>
+<div class="col-span-5 text-slate-900 dark:text-white">Tổng số thuế GTGT được khấu trừ kỳ này</div>
+<div class="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300 opacity-50">-</div>
+<div class="col-span-3 text-right font-mono text-primary font-bold">185,000,000</div>
+</div>
+<div class="py-2 text-primary font-bold uppercase text-xs tracking-wider mt-4 mb-2">[II] Hàng hóa dịch vụ bán ra</div>
+<div class="grid grid-cols-12 gap-4 py-3 items-center border-b border-slate-100 dark:border-slate-800">
+<div class="col-span-1 font-mono text-slate-500">[26]</div>
+<div class="col-span-5 text-slate-900 dark:text-white">Tổng doanh thu và thuế GTGT của HHDV bán ra</div>
+<div class="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300">425,000,000</div>
+<div class="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300">42,500,000</div>
+</div>
+<div class="grid grid-cols-12 gap-4 py-3 items-center bg-slate-50 dark:bg-[#111418] rounded-lg mt-4 px-2">
+<div class="col-span-1 font-mono text-slate-500 font-bold">[40]</div>
+<div class="col-span-5 text-slate-900 dark:text-white font-bold">Thuế GTGT còn phải nộp trong kỳ</div>
+<div class="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300 opacity-50">-</div>
+<div class="col-span-3 text-right font-mono text-red-500 font-bold text-lg">60,000,000</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

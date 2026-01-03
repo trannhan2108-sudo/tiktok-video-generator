@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Đồng bộ AMIS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#48bb78", // Green primary
+                        "primary-dark": "#38a169",
+                        "secondary": "#718096", // Grey secondary
+                        "background-light": "#f7fafc",
+                        "background-dark": "#1a202c", // Darker grey background
+                        "surface-dark": "#2d3748", // Lighter grey surface
+                        "border-dark": "#4a5568", // Border grey
+                        "text-secondary": "#a0aec0"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }.dark ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1a202c;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4a5568;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white">
+<div class="relative flex h-screen w-full bg-background-light dark:bg-background-dark overflow-hidden">
+<div class="flex-none w-64 border-r border-border-dark bg-[#1a202c] flex flex-col justify-between hidden md:flex">
+<div class="flex flex-col gap-4 p-4">
+<div class="flex gap-3 mb-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar placeholder with abstract gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCF4PfS_x9AmwOClT6B7LAJhEfBOwuu0ReQpHoOiMuVyU8yaemzFkFjJadlLeMJS42yYhOGCv59mDVRfbiMrDNYbUscQRzXYXpJVkK_Ws9NTmh8gJbFX1igYm-H33FFjmJWRKn6uWNaBH-6vqsHAl1IbtkayFsTtDhKdMcc6_zFiVSH-n8xd1WGIDBP6DW94YKFVmBSE9gH-w8sgt0FiiFSxST5DwnkyWw2h58zQj_JHiG9uBjkw_xNUarMpMy-ERuijNkzXjrWl-o");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Kế toán Pro</h1>
+<p class="text-text-secondary text-sm font-normal leading-normal">Admin</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">dashboard</span>
+<p class="text-text-secondary group-hover:text-white text-sm font-medium leading-normal">Tổng quan</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">description</span>
+<p class="text-text-secondary group-hover:text-white text-sm font-medium leading-normal">Hóa đơn</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">groups</span>
+<p class="text-text-secondary group-hover:text-white text-sm font-medium leading-normal">Khách hàng</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-dark border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined text-primary fill-1">sync_alt</span>
+<p class="text-white text-sm font-medium leading-normal">Đồng bộ AMIS</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">settings</span>
+<p class="text-text-secondary group-hover:text-white text-sm font-medium leading-normal">Cài đặt</p>
+</a>
+</div>
+</div>
+<div class="p-4 border-t border-border-dark">
+<div class="flex items-center gap-3 px-3 py-2 text-text-secondary hover:text-white cursor-pointer">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium">Đăng xuất</p>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-dark px-6 py-3 bg-[#1a202c]">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-primary">hub</span>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">AMIS Connector</h2>
+</div>
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-surface-dark border border-border-dark">
+<div class="text-text-secondary flex border-none items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-text-secondary px-4 pl-2 text-sm font-normal leading-normal" placeholder="Tìm kiếm nhanh..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<button class="text-text-secondary hover:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 border border-border-dark" data-alt="User profile thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBgMuxzx6oeUNuVEiqS5cm7JU3yNVu3eDD28-eEwDDEU0tIbGwwTVLy4vFAKfpdr5hnN_ebIq4LUy351X3uDeTZWDrDEfHtsHNVJ9VF4wh8PKRIJPfanN3fFocSmq5CfBdnbDD5jP4cCwBRdkGMlZhcLQT0DrP1rWl9yH2lfiBzlXHLPSrMXaBLB6G2nCyfHGiO93yS-csQWv4WKqQVSIbsyziJGgR-Ih-Uclws_lW6r78Bk-hsnr0YpDkvSFP_DCegBjyceTeuTDA");'></div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto bg-[#1a202c] p-6">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-6">
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-white text-3xl font-bold leading-tight tracking-tight">Đồng bộ dữ liệu</h1>
+<p class="text-text-secondary text-base">Quản lý, ánh xạ và gửi hóa đơn sang hệ thống kế toán AMIS</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-surface-dark hover:bg-border-dark text-white text-sm font-medium transition-colors border border-border-dark">
+<span class="material-symbols-outlined text-[20px]">cloud_download</span>
+<span>Lấy danh mục AMIS</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-lg shadow-green-900/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">send</span>
+<span>Gửi sang AMIS</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-surface-dark border border-border-dark relative overflow-hidden group hover:border-text-secondary transition-colors">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-white">hourglass_top</span>
+</div>
+<p class="text-text-secondary text-sm font-medium uppercase tracking-wider">Chờ đồng bộ</p>
+<div class="flex items-end gap-2">
+<p class="text-white text-3xl font-bold">24</p>
+<p class="text-yellow-500 text-sm font-medium mb-1 flex items-center">
+<span class="material-symbols-outlined text-sm mr-0.5">warning</span> Cần xử lý
+                            </p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-surface-dark border border-border-dark relative overflow-hidden group hover:border-primary transition-colors">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">check_circle</span>
+</div>
+<p class="text-text-secondary text-sm font-medium uppercase tracking-wider">Thành công hôm nay</p>
+<div class="flex items-end gap-2">
+<p class="text-white text-3xl font-bold">128</p>
+<p class="text-primary text-sm font-medium mb-1">+12% so với hôm qua</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-5 bg-surface-dark border border-border-dark relative overflow-hidden group hover:border-red-500 transition-colors">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-red-500">error</span>
+</div>
+<p class="text-text-secondary text-sm font-medium uppercase tracking-wider">Lỗi đồng bộ</p>
+<div class="flex items-end gap-2">
+<p class="text-white text-3xl font-bold">5</p>
+<p class="text-red-500 text-sm font-medium mb-1 flex items-center">
+<span class="material-symbols-outlined text-sm mr-0.5">priority_high</span> Vui lòng kiểm tra
+                            </p>
+</div>
+</div>
+</div>
+<div class="flex flex-col xl:flex-row gap-6 h-full min-h-[500px]">
+<div class="flex-1 flex flex-col bg-surface-dark rounded-xl border border-border-dark overflow-hidden">
+<div class="p-4 border-b border-border-dark flex flex-wrap gap-3 items-center justify-between">
+<div class="flex items-center gap-3 flex-1 min-w-[300px]">
+<div class="relative max-w-xs w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">search</span>
+</div>
+<input class="block w-full rounded-lg border border-border-dark bg-[#1a202c] py-2 pl-10 pr-3 text-sm text-white placeholder-text-secondary focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Tìm theo số hóa đơn, khách hàng..." type="text"/>
+</div>
+<div class="relative">
+<select class="h-9 rounded-lg border border-border-dark bg-[#1a202c] text-white text-sm px-3 pr-8 focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
+<option>Tất cả trạng thái</option>
+<option>Chờ đồng bộ</option>
+<option>Thành công</option>
+<option>Lỗi</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1 text-text-secondary hover:text-white px-2 py-1 rounded text-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>Lọc nâng cao</span>
+</button>
+<button class="flex items-center gap-1 text-text-secondary hover:text-white px-2 py-1 rounded text-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#232b38] sticky top-0 z-10">
+<tr>
+<th class="p-4 w-12 border-b border-border-dark">
+<input class="rounded bg-[#1a202c] border-border-dark text-primary focus:ring-0 focus:ring-offset-0 w-4 h-4 cursor-pointer" type="checkbox"/>
+</th>
+<th class="p-4 text-xs font-semibold text-text-secondary uppercase tracking-wider border-b border-border-dark">Ngày HĐ</th>
+<th class="p-4 text-xs font-semibold text-text-secondary uppercase tracking-wider border-b border-border-dark">Số HĐ</th>
+<th class="p-4 text-xs font-semibold text-text-secondary uppercase tracking-wider border-b border-border-dark">Khách hàng</th>
+<th class="p-4 text-xs font-semibold text-text-secondary uppercase tracking-wider border-b border-border-dark text-right">Tổng tiền</th>
+<th class="p-4 text-xs font-semibold text-text-secondary uppercase tracking-wider border-b border-border-dark w-48">Ánh xạ loại chứng từ</th>
+<th class="p-4 text-xs font-semibold text-text-secondary uppercase tracking-wider border-b border-border-dark w-32">Trạng thái</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-dark">
+<tr class="group hover:bg-[#232b38] transition-colors">
+<td class="p-4">
+<input class="rounded bg-[#1a202c] border-border-dark text-primary focus:ring-0 focus:ring-offset-0 w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 text-sm text-white">24/10/2023</td>
+<td class="p-4 text-sm text-white font-medium">HĐ001235</td>
+<td class="p-4 text-sm text-white">
+<div class="flex flex-col">
+<span>Cty TNHH Công Nghệ Mới</span>
+<span class="text-xs text-text-secondary">MST: 0101234567</span>
+</div>
+</td>
+<td class="p-4 text-sm text-white text-right font-medium">15.500.000 đ</td>
+<td class="p-4">
+<select class="w-full h-8 rounded bg-[#1a202c] border border-border-dark text-xs text-white focus:border-primary focus:ring-1 focus:ring-primary px-2">
+<option>Chứng từ bán hàng</option>
+<option>Phiếu thu</option>
+<option>Chứng từ nghiệp vụ khác</option>
+</select>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                                                    Chờ gửi
+                                                </span>
+</td>
+</tr>
+<tr class="group hover:bg-[#232b38] transition-colors bg-red-500/5">
+<td class="p-4">
+<input class="rounded bg-[#1a202c] border-border-dark text-primary focus:ring-0 focus:ring-offset-0 w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 text-sm text-white">23/10/2023</td>
+<td class="p-4 text-sm text-white font-medium">HĐ001234</td>
+<td class="p-4 text-sm text-white">
+<div class="flex flex-col">
+<span>Anh Nguyễn Văn A</span>
+<span class="text-xs text-text-secondary">Khách lẻ</span>
+</div>
+</td>
+<td class="p-4 text-sm text-white text-right font-medium">2.100.000 đ</td>
+<td class="p-4">
+<select class="w-full h-8 rounded bg-[#1a202c] border border-border-dark text-xs text-white focus:border-primary focus:ring-1 focus:ring-primary px-2">
+<option>Phiếu thu</option>
+<option>Chứng từ bán hàng</option>
+</select>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20 cursor-help" title="Mã khách hàng chưa tồn tại trên AMIS">
+<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                                                    Lỗi
+                                                </span>
+</td>
+</tr>
+<tr class="group hover:bg-[#232b38] transition-colors opacity-75">
+<td class="p-4">
+<input class="rounded bg-[#1a202c] border-border-dark text-primary focus:ring-0 focus:ring-offset-0 w-4 h-4 cursor-pointer" disabled="" type="checkbox"/>
+</td>
+<td class="p-4 text-sm text-white">23/10/2023</td>
+<td class="p-4 text-sm text-white font-medium">HĐ001233</td>
+<td class="p-4 text-sm text-white">Cty CP Đầu Tư Xây Dựng</td>
+<td class="p-4 text-sm text-white text-right font-medium">120.000.000 đ</td>
+<td class="p-4">
+<span class="text-xs text-text-secondary">Chứng từ bán hàng</span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-primary border border-green-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                                    Đã gửi
+                                                </span>
+</td>
+</tr>
+<tr class="group hover:bg-[#232b38] transition-colors">
+<td class="p-4">
+<input class="rounded bg-[#1a202c] border-border-dark text-primary focus:ring-0 focus:ring-offset-0 w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 text-sm text-white">24/10/2023</td>
+<td class="p-4 text-sm text-white font-medium">HĐ001236</td>
+<td class="p-4 text-sm text-white">
+<div class="flex flex-col">
+<span>Nhà sách Tiền Phong</span>
+<span class="text-xs text-text-secondary">MST: 010888999</span>
+</div>
+</td>
+<td class="p-4 text-sm text-white text-right font-medium">500.000 đ</td>
+<td class="p-4">
+<select class="w-full h-8 rounded bg-[#1a202c] border border-border-dark text-xs text-white focus:border-primary focus:ring-1 focus:ring-primary px-2">
+<option>Chứng từ bán hàng</option>
+<option>Phiếu thu</option>
+</select>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                                                    Chờ gửi
+                                                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-border-dark bg-[#232b38] flex justify-between items-center text-xs text-text-secondary">
+<span>Hiển thị 4 / 24 hóa đơn</span>
+<div class="flex gap-2">
+<button class="px-2 py-1 rounded hover:bg-surface-dark disabled:opacity-50" disabled="">Trước</button>
+<button class="px-2 py-1 rounded bg-primary text-white">1</button>
+<button class="px-2 py-1 rounded hover:bg-surface-dark">2</button>
+<button class="px-2 py-1 rounded hover:bg-surface-dark">3</button>
+<button class="px-2 py-1 rounded hover:bg-surface-dark">Sau</button>
+</div>
+</div>
+</div>
+<div class="w-full xl:w-[320px] flex flex-col bg-surface-dark rounded-xl border border-border-dark shrink-0 h-[600px] xl:h-auto">
+<div class="p-4 border-b border-border-dark flex justify-between items-center bg-[#232b38] rounded-t-xl">
+<h3 class="text-white text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-text-secondary">history</span>
+                                Nhật ký đồng bộ
+                            </h3>
+<button class="text-text-secondary hover:text-white" title="Xóa log">
+<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 font-mono text-xs custom-scrollbar">
+<div class="flex gap-3 items-start p-2 rounded hover:bg-[#232b38] transition-colors border border-transparent hover:border-border-dark">
+<div class="mt-0.5 min-w-[16px]">
+<span class="material-symbols-outlined text-red-500 text-[16px]">cancel</span>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<p class="text-white leading-relaxed break-words">
+<span class="text-red-400 font-bold">ERROR</span>: [HĐ001234] Không tìm thấy mã khách hàng "KL001" trên AMIS.
+                                    </p>
+<span class="text-text-secondary text-[10px]">10:45:22 AM - Hôm nay</span>
+<button class="text-primary text-left hover:underline mt-1 flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[12px]">edit_note</span>
+                                        Sửa ánh xạ
+                                    </button>
+</div>
+</div>
+<div class="h-px bg-border-dark w-full"></div>
+<div class="flex gap-3 items-start p-2 rounded hover:bg-[#232b38] transition-colors border border-transparent hover:border-border-dark">
+<div class="mt-0.5 min-w-[16px]">
+<span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<p class="text-white leading-relaxed break-words">
+<span class="text-primary font-bold">SUCCESS</span>: [HĐ001233] Đã tạo chứng từ bán hàng số <span class="text-white font-medium">CTBH00592</span>.
+                                    </p>
+<span class="text-text-secondary text-[10px]">10:45:20 AM - Hôm nay</span>
+</div>
+</div>
+<div class="h-px bg-border-dark w-full"></div>
+<div class="flex gap-3 items-start p-2 rounded hover:bg-[#232b38] transition-colors border border-transparent hover:border-border-dark">
+<div class="mt-0.5 min-w-[16px]">
+<span class="material-symbols-outlined text-blue-400 text-[16px]">info</span>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<p class="text-white leading-relaxed break-words">
+                                        Bắt đầu tiến trình đồng bộ 2 hóa đơn.
+                                    </p>
+<span class="text-text-secondary text-[10px]">10:45:15 AM - Hôm nay</span>
+</div>
+</div>
+<div class="h-px bg-border-dark w-full"></div>
+<div class="flex gap-3 items-start opacity-75 p-2 rounded hover:bg-[#232b38] transition-colors border border-transparent hover:border-border-dark">
+<div class="mt-0.5 min-w-[16px]">
+<span class="material-symbols-outlined text-primary text-[16px]">cloud_sync</span>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<p class="text-white leading-relaxed break-words">
+                                        Cập nhật danh mục AMIS thành công. (234 items)
+                                    </p>
+<span class="text-text-secondary text-[10px]">09:12:00 AM - Hôm nay</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+</body></html>

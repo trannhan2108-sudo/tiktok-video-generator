@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Danh sách Hóa đơn - AMIS Kế toán</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#16a34a", // Green-600 for the main theme
+                        "primary-hover": "#15803d",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1b2631",
+                        "surface-light": "#ffffff",
+                        "border-dark": "#283039",
+                        "text-secondary": "#9dabb9",
+                        "smoky": "#64748b", // Slate-500 for smoky gray accents
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<aside class="flex w-64 flex-col border-r border-gray-200 dark:border-border-dark bg-surface-light dark:bg-background-dark hidden md:flex z-20 shrink-0">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-10 shadow-lg shadow-green-500/20" data-alt="Abstract logo with green geometric shapes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD7bnF2YWPVSzue0zfQvBwlZotr9RWtfMVclakUT8pK_e2k4bE2Ct9yz0qqKP0GX0XMJhs6Sbd72quwgHlr9NnqHIpGazPkwfq2xruWgaZJec5nH9LokaWfz94Gt0zpctFseroXR5253DKWSTvsl4kw5Kpl0MsqRDslkveGPBoFuYRPEK5pWU2seimXXwSvXpp-NkFCug1u8HzObJCI5kVrqh57O0YbylYgmao49T96-D5XDD9os6xcthgNSqKMm6iK29TQxjRxjLk");'></div>
+<div class="flex flex-col">
+<h1 class="text-base font-bold leading-none dark:text-white">AMIS Kế toán</h1>
+<p class="text-text-secondary text-xs font-normal mt-1">Enterprise Edition</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-text-secondary hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 24px;">dashboard</span>
+<span class="text-sm font-medium">Tổng quan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-green-50 dark:bg-primary/10 text-primary dark:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-primary dark:text-white" style="font-size: 24px;">receipt_long</span>
+<span class="text-sm font-medium">Danh sách Hóa đơn</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-text-secondary hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 24px;">pie_chart</span>
+<span class="text-sm font-medium">Báo cáo thuế</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-text-secondary hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 24px;">group</span>
+<span class="text-sm font-medium">Đối tác</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-text-secondary hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 24px;">settings</span>
+<span class="text-sm font-medium">Cài đặt</span>
+</a>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-border-dark pt-4 px-2">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border-2 border-primary/20" data-alt="Portrait of user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDXPzaw5hxobo6wuJkAVJHmzu_87Y27J36oWuwO4KhO_Rj8KCZTL9GPjc5afTpowECY1Ih4MUytDcfXUI3BRyFgvFWTUb2ZcZ5le3PwOSTuFq5-FUkWf9vwDSYVIeKGv4jA6nFNQp55vW9ZVtAMSyrOAdG-kwJfqdBkKrxWcS4VlURSOTbqy4ESf3u_lYvoBBgu-QQ574YPlj_Wrv4_sSGo7M-c_Jh3dTtE7bV7UnHbk2-jj7pJ7hEU7Yh6bO5QcoUQYdl7_rLbtCE");'></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-sm font-medium truncate dark:text-white">Nguyễn Văn A</p>
+<p class="text-xs text-text-secondary truncate">Kế toán trưởng</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full relative overflow-hidden bg-background-light dark:bg-background-dark">
+<header class="h-16 flex items-center justify-between px-6 border-b border-gray-200 dark:border-border-dark bg-surface-light dark:bg-background-dark z-10 shrink-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 text-gray-600 dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-lg font-bold leading-tight dark:text-white">Quản lý Hóa đơn đầu vào</h2>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-surface-dark text-gray-500 dark:text-text-secondary relative transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2.5 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-surface-dark text-gray-500 dark:text-text-secondary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto overflow-x-hidden p-6">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl font-bold dark:text-white">Danh sách Hóa đơn</h1>
+<p class="text-gray-500 dark:text-text-secondary text-sm">Quản lý chi tiết, kiểm tra rủi ro và đồng bộ hóa đơn.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-4 h-10 rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark hover:bg-gray-50 dark:hover:bg-border-dark text-gray-700 dark:text-white text-sm font-semibold transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">upload_file</span>
+                            Tải hóa đơn
+                        </button>
+<button class="flex items-center gap-2 px-4 h-10 rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark hover:bg-gray-50 dark:hover:bg-border-dark text-gray-700 dark:text-white text-sm font-semibold transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">file_download</span>
+                            Xuất Excel
+                        </button>
+<button class="flex items-center gap-2 px-4 h-10 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-bold shadow-lg shadow-green-500/20 transition-all">
+<span class="material-symbols-outlined text-lg">sync</span>
+                            Đồng bộ AMIS
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-1 rounded-xl p-5 border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm">
+<div class="flex items-center justify-between">
+<p class="text-gray-500 dark:text-text-secondary text-sm font-medium">Tổng số hóa đơn</p>
+<span class="material-symbols-outlined text-primary bg-green-50 dark:bg-primary/20 p-1.5 rounded-lg">receipt</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<p class="text-2xl font-bold dark:text-white">1,240</p>
+<span class="text-primary text-xs font-semibold bg-green-500/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_up</span>+5%
+                            </span>
+</div>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-5 border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm">
+<div class="flex items-center justify-between">
+<p class="text-gray-500 dark:text-text-secondary text-sm font-medium">Tổng tiền thuế GTGT</p>
+<span class="material-symbols-outlined text-smoky bg-slate-100 dark:bg-slate-700/30 p-1.5 rounded-lg">monetization_on</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<p class="text-2xl font-bold dark:text-white">450.000.000 đ</p>
+<span class="text-primary text-xs font-semibold bg-green-500/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_up</span>+12%
+                            </span>
+</div>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-5 border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm">
+<div class="flex items-center justify-between">
+<p class="text-gray-500 dark:text-text-secondary text-sm font-medium">Hóa đơn rủi ro cao</p>
+<span class="material-symbols-outlined text-red-500 bg-red-500/10 p-1.5 rounded-lg">warning</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<p class="text-2xl font-bold dark:text-white">12</p>
+<span class="text-red-500 text-xs font-semibold bg-red-500/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_down</span>-2%
+                            </span>
+</div>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm overflow-hidden">
+<div class="p-4 border-b border-gray-200 dark:border-border-dark bg-gray-50/50 dark:bg-surface-dark/50">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<div class="md:col-span-4 lg:col-span-3">
+<label class="block text-xs font-medium text-gray-500 dark:text-text-secondary mb-1">Tìm kiếm chung</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400" style="font-size: 20px;">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-border-dark rounded-lg leading-5 bg-white dark:bg-background-dark text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm" placeholder="Số hóa đơn, tên nhà cung cấp..." type="text"/>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="block text-xs font-medium text-gray-500 dark:text-text-secondary mb-1">Mã số thuế (MST)</label>
+<input class="block w-full px-3 py-2 border border-gray-300 dark:border-border-dark rounded-lg leading-5 bg-white dark:bg-background-dark text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm" placeholder="Nhập MST" type="text"/>
+</div>
+<div class="md:col-span-3">
+<label class="block text-xs font-medium text-gray-500 dark:text-text-secondary mb-1">Khoảng ngày</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400" style="font-size: 20px;">calendar_today</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-border-dark rounded-lg leading-5 bg-white dark:bg-background-dark text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm" placeholder="01/05/2024 - 31/05/2024" type="text"/>
+</div>
+</div>
+<div class="md:col-span-1.5">
+<label class="block text-xs font-medium text-gray-500 dark:text-text-secondary mb-1">Loại hóa đơn</label>
+<select class="block w-full px-3 py-2 border border-gray-300 dark:border-border-dark rounded-lg leading-5 bg-white dark:bg-background-dark text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm">
+<option>Tất cả</option>
+<option>GTGT</option>
+<option>Bán hàng</option>
+</select>
+</div>
+<div class="md:col-span-1.5">
+<label class="block text-xs font-medium text-gray-500 dark:text-text-secondary mb-1">Rủi ro</label>
+<select class="block w-full px-3 py-2 border border-gray-300 dark:border-border-dark rounded-lg leading-5 bg-white dark:bg-background-dark text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm">
+<option>Tất cả</option>
+<option class="text-red-500">Cao</option>
+<option class="text-yellow-500">Cảnh báo</option>
+<option class="text-primary">An toàn</option>
+</select>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="min-w-full divide-y divide-gray-200 dark:divide-border-dark">
+<thead class="bg-gray-50 dark:bg-surface-dark">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider w-10" scope="col">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-background-dark dark:border-gray-600" type="checkbox"/>
+</th>
+<th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Ngày hóa đơn</th>
+<th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Số hóa đơn</th>
+<th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Nhà cung cấp</th>
+<th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider" scope="col">MST</th>
+<th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Tổng tiền</th>
+<th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Tiền thuế</th>
+<th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Rủi ro</th>
+<th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Tải về</th>
+</tr>
+</thead>
+<tbody class="bg-white dark:bg-surface-dark divide-y divide-gray-200 dark:divide-border-dark">
+<tr class="hover:bg-gray-50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-background-dark dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">24/05/2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">00123958</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white font-medium max-w-[200px] truncate" title="CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ AN PHÁT">
+                                    CÔNG TY TNHH TM DV AN PHÁT
+                                </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary">0101234567</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white text-right font-medium">15,000,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary text-right">1,200,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-400">
+                                                Cao
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+<div class="flex items-center justify-center gap-2">
+<button class="text-gray-400 hover:text-primary transition-colors" title="PDF">
+<span class="material-symbols-outlined" style="font-size: 20px;">picture_as_pdf</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="XML">
+<span class="material-symbols-outlined" style="font-size: 20px;">code</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="HTML">
+<span class="material-symbols-outlined" style="font-size: 20px;">html</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-background-dark dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">23/05/2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">00552147</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white font-medium max-w-[200px] truncate">
+                                    CÔNG TY CỔ PHẦN CÔNG NGHỆ NEXT
+                                </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary">0305882114</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white text-right font-medium">8,500,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary text-right">680,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-400">
+                                                An toàn
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+<div class="flex items-center justify-center gap-2">
+<button class="text-gray-400 hover:text-primary transition-colors" title="PDF">
+<span class="material-symbols-outlined" style="font-size: 20px;">picture_as_pdf</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="XML">
+<span class="material-symbols-outlined" style="font-size: 20px;">code</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="HTML">
+<span class="material-symbols-outlined" style="font-size: 20px;">html</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-background-dark dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">22/05/2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">00998231</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white font-medium max-w-[200px] truncate">
+                                    CÔNG TY LOGISTICS HẢI HÀ
+                                </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary">0108845212</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white text-right font-medium">42,000,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary text-right">3,360,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-400">
+                                                Cảnh báo
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+<div class="flex items-center justify-center gap-2">
+<button class="text-gray-400 hover:text-primary transition-colors" title="PDF">
+<span class="material-symbols-outlined" style="font-size: 20px;">picture_as_pdf</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="XML">
+<span class="material-symbols-outlined" style="font-size: 20px;">code</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="HTML">
+<span class="material-symbols-outlined" style="font-size: 20px;">html</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-background-dark dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">21/05/2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">00112233</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white font-medium max-w-[200px] truncate">
+                                    TẬP ĐOÀN VIỄN THÔNG A
+                                </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary">0100114455</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white text-right font-medium">2,200,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary text-right">220,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-400">
+                                                An toàn
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+<div class="flex items-center justify-center gap-2">
+<button class="text-gray-400 hover:text-primary transition-colors" title="PDF">
+<span class="material-symbols-outlined" style="font-size: 20px;">picture_as_pdf</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="XML">
+<span class="material-symbols-outlined" style="font-size: 20px;">code</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="HTML">
+<span class="material-symbols-outlined" style="font-size: 20px;">html</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-background-dark dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">20/05/2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">00445566</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white font-medium max-w-[200px] truncate">
+                                    CÔNG TY TNHH ABC
+                                </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary">0309988776</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white text-right font-medium">12,450,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-text-secondary text-right">996,000</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-400">
+                                                An toàn
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+<div class="flex items-center justify-center gap-2">
+<button class="text-gray-400 hover:text-primary transition-colors" title="PDF">
+<span class="material-symbols-outlined" style="font-size: 20px;">picture_as_pdf</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="XML">
+<span class="material-symbols-outlined" style="font-size: 20px;">code</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors" title="HTML">
+<span class="material-symbols-outlined" style="font-size: 20px;">html</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-gray-50 dark:bg-surface-dark border-t border-gray-200 dark:border-border-dark px-4 py-3 flex items-center justify-between sm:px-6">
+<div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+<div>
+<p class="text-sm text-gray-500 dark:text-text-secondary">
+                                    Hiển thị <span class="font-medium dark:text-white">1</span> đến <span class="font-medium dark:text-white">10</span> trong số <span class="font-medium dark:text-white">1,240</span> kết quả
+                                </p>
+</div>
+<div>
+<nav aria-label="Pagination" class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+<a class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 dark:border-border-dark bg-white dark:bg-background-dark text-sm font-medium text-gray-500 hover:bg-gray-50 dark:hover:bg-border-dark dark:text-text-secondary" href="#">
+<span class="sr-only">Previous</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">chevron_left</span>
+</a>
+<a aria-current="page" class="z-10 bg-primary border-primary text-white relative inline-flex items-center px-4 py-2 border text-sm font-medium" href="#">1</a>
+<a class="bg-white dark:bg-background-dark border-gray-300 dark:border-border-dark text-gray-500 dark:text-text-secondary hover:bg-gray-50 dark:hover:bg-border-dark relative inline-flex items-center px-4 py-2 border text-sm font-medium" href="#">2</a>
+<a class="bg-white dark:bg-background-dark border-gray-300 dark:border-border-dark text-gray-500 dark:text-text-secondary hover:bg-gray-50 dark:hover:bg-border-dark hidden md:inline-flex relative items-center px-4 py-2 border text-sm font-medium" href="#">3</a>
+<span class="relative inline-flex items-center px-4 py-2 border border-gray-300 dark:border-border-dark bg-white dark:bg-background-dark text-sm font-medium text-gray-700 dark:text-text-secondary">...</span>
+<a class="bg-white dark:bg-background-dark border-gray-300 dark:border-border-dark text-gray-500 dark:text-text-secondary hover:bg-gray-50 dark:hover:bg-border-dark hidden md:inline-flex relative items-center px-4 py-2 border text-sm font-medium" href="#">8</a>
+<a class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 dark:border-border-dark bg-white dark:bg-background-dark text-sm font-medium text-gray-500 hover:bg-gray-50 dark:hover:bg-border-dark dark:text-text-secondary" href="#">
+<span class="sr-only">Next</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-10"></div> 
+</div>
+</main>
+</div>
+
+</body></html>

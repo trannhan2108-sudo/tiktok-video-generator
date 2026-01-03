@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>TechInvoice - Hệ thống Quản lý Hóa đơn & Kế toán Toàn diện</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec6d",
+                        "primary-hover": "#0fb90f",
+                        "primary-dark": "#059669",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102218",
+                        "card-dark": "#1c2720",
+                        "surface-dark": "#1b2631", // Merging surface colors from different screens
+                        "border-dark": "#3b5445",
+                        "text-dim": "#9db9a8",
+                        "text-secondary": "#9db9a8", // Alias for text-dim
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked { right: 0; border-color: #13ec6d; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #13ec6d; }
+        /* Dark mode scrollbars */
+        .dark ::-webkit-scrollbar { width: 8px; height: 8px; }
+        .dark ::-webkit-scrollbar-track { background: #102218; }
+        .dark ::-webkit-scrollbar-thumb { background: #3b5445; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb:hover { background: #4a6a4a; }
+        .animate-spin-slow { animation: spin 3s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+
+    <!-- React Dependencies -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white overflow-hidden">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation, NavLink } = ReactRouterDOM;
+
+        // --- Common Components ---
+
+        const SidebarLink = ({ to, icon, label, isActive }) => (
+            <Link to={to} className={`flex items-center gap-3 px-3 py-3 rounded-lg transition-colors group ${isActive ? 'bg-primary/10 border border-primary/20 text-primary font-bold' : 'text-text-dim hover:text-white hover:bg-[#28392f]'}`}>
+                <span className={`material-symbols-outlined ${isActive ? 'text-primary fill-1' : 'text-text-dim group-hover:text-white'}`}>{icon}</span>
+                <p className="text-sm leading-normal">{label}</p>
+            </Link>
+        );
+
+        const Sidebar = () => {
+            const location = useLocation();
+            
+            return (
+                <aside className="flex w-72 flex-col justify-between border-r border-border-dark bg-[#111814] p-4 hidden lg:flex shrink-0">
+                    <div className="flex flex-col gap-4">
+                        <div className="flex gap-3 items-center mb-6">
+                            <div className="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-primary/30" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDjfDPE6Plod1BsSUKAPqkXKfmRyXd6NGOYXDOrN_M9YI4ww9xdBLR_WlxqGX9KdJhR28Pym7AaMlMbRAp-gfKD8dAV2gKNnjbvjHzaNnbcCkAd5OT7yBPWPo7Yp8EZyEwcDHkyBO2HseNGu7nTrnzXQ8vYrRdPiOwh1aUn6csV2hL5vBJ1IM51w2L3JVGZOC8ZwDVXyQHLbXv9T7lZ-bcBFyfAfCMb7w1W8jx1PH2QEhYbPDTOtKRxGimHhLsXJNmYAZgS3bT11x4")'}}></div>
+                            <h1 className="text-white text-lg font-bold leading-normal tracking-tight">TechInvoice <span className="text-primary font-normal">Admin</span></h1>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <SidebarLink to="/" icon="pie_chart" label="Tổng quan (Dashboard)" isActive={location.pathname === "/"} />
+                            <SidebarLink to="/invoice-list" icon="receipt_long" label="Hóa đơn đầu vào" isActive={location.pathname === "/invoice-list"} />
+                            <SidebarLink to="/invoice-list-v2" icon="description" label="Danh sách Hóa đơn (V2)" isActive={location.pathname === "/invoice-list-v2"} />
+                             <SidebarLink to="/tax-manager" icon="calculate" label="Bảng kê & Tờ khai" isActive={location.pathname === "/tax-manager"} />
+                            <SidebarLink to="/invoice-risks" icon="warning" label="Rủi ro Hóa đơn" isActive={location.pathname === "/invoice-risks"} />
+                            <SidebarLink to="/sync-amis" icon="sync_alt" label="Đồng bộ AMIS" isActive={location.pathname === "/sync-amis"} />
+                             <SidebarLink to="/download-invoice" icon="download" label="Tải Hóa đơn" isActive={location.pathname === "/download-invoice"} />
+                            <SidebarLink to="/config-connect" icon="settings_ethernet" label="Cấu hình Kết nối" isActive={location.pathname === "/config-connect"} />
+                            <SidebarLink to="/users" icon="group" label="Người dùng" isActive={location.pathname === "/users"} />
+                            <SidebarLink to="/login" icon="logout" label="Đăng nhập" isActive={location.pathname === "/login"} />
+                        </div>
+                    </div>
+                    <div className="flex flex-col gap-3">
+                        <div className="bg-[#1c2720] rounded-lg p-4 border border-border-dark">
+                            <div className="flex items-center gap-3 mb-2">
+                                <span className="material-symbols-outlined text-primary">cloud_done</span>
+                                <span className="text-xs font-semibold uppercase tracking-wider text-text-dim">AMIS Status</span>
+                            </div>
+                            <p className="text-sm text-white">Đã kết nối: <span className="text-primary font-mono">amis_prod_v2</span></p>
+                        </div>
+                        <Link to="/profile" className="flex items-center gap-3 px-3 py-2 cursor-pointer hover:opacity-80">
+                            <div className="bg-center bg-no-repeat bg-cover rounded-full size-8" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpsuSBieCZRaXzIOBrxqTKQDI8SwmI7rRT71NfOKp-IMGIt89xf-aI6peJf1b0HFByNi6CrQTesMmX7P2cuQcoM50ZC7ZRx8lVLj4ytv3GCjnxx29FIm95mNZjLLz98-Eu5SfegAO8IIB8LkTjspuxpP_r2v0upnWGpP0twVTxdVVtnQ9oqaOGFntGuE3QkzV8lPXGs9VkjIIFoglaR0XrUOno4hU-rVBSCDbQy4TA0yddT0EQIVdZ4Oqru8ZsUbsXz0q3sdE1Li4")'}}></div>
+                            <div className="flex flex-col">
+                                <p className="text-white text-sm font-medium leading-normal">Admin User</p>
+                                <p className="text-text-dim text-xs font-normal leading-normal">DevOps Lead</p>
+                            </div>
+                        </Link>
+                    </div>
+                </aside>
+            );
+        };
+
+        // --- Page Components ---
+
+        const Dashboard = () => {
+             // Screen 1: Architecture Dashboard
+             return (
+                 <main className="flex-1 flex flex-col bg-[#111814] overflow-y-auto h-full relative">
+                    <header className="w-full px-6 py-8 border-b border-border-dark/50 bg-[#111814]/90 backdrop-blur sticky top-0 z-10">
+                        <div className="flex flex-wrap justify-between items-end gap-4 max-w-7xl mx-auto">
+                            <div className="flex flex-col gap-2">
+                                <h2 className="text-white text-3xl font-black leading-tight tracking-tight">Kiến trúc Hệ thống</h2>
+                                <div className="flex items-center gap-2 text-text-dim text-sm font-mono">
+                                    <span className="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                                    <span>System Uptime: 14d 02h 15m 33s</span>
+                                    <span className="mx-2">•</span>
+                                    <span>All Systems Operational</span>
+                                </div>
+                            </div>
+                            <div className="flex gap-3">
+                                <button className="flex items-center gap-2 px-4 py-2 bg-[#1c2720] border border-border-dark rounded-lg text-white hover:bg-[#28392f] transition text-sm font-medium">
+                                    <span className="material-symbols-outlined text-[20px]">refresh</span>
+                                    Làm mới
+                                </button>
+                                <button className="flex items-center gap-2 px-4 py-2 bg-primary text-background-dark rounded-lg hover:bg-primary/90 transition text-sm font-bold">
+                                    <span className="material-symbols-outlined text-[20px]">add</span>
+                                    Triển khai Patch
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+                    <div className="flex-1 px-6 py-6 max-w-7xl mx-auto w-full flex flex-col gap-6">
+                        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            {[
+                                {icon: "html", label: "Frontend Web", val: "24ms", sub: "Online"},
+                                {icon: "api", label: "Backend API", val: "68ms", sub: "Online"},
+                                {icon: "database", label: "Database", val: "12ms", sub: "Online"},
+                                {icon: "hub", label: "AMIS Integration", val: "Active", sub: "Syncing", extraIcon: "check_circle"}
+                            ].map((item, idx) => (
+                                <div key={idx} className="flex flex-col gap-3 rounded-xl p-5 border border-border-dark bg-card-dark hover:border-primary/50 transition duration-300 group">
+                                    <div className="flex justify-between items-start">
+                                        <div className="p-2 bg-[#28392f] rounded-lg text-white group-hover:text-primary transition-colors">
+                                            <span className="material-symbols-outlined">{item.icon}</span>
+                                        </div>
+                                        {item.extraIcon ? 
+                                            <span className="material-symbols-outlined text-primary text-[20px]">{item.extraIcon}</span> : 
+                                            <span className="flex h-3 w-3 relative">
+                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/50 opacity-75"></span>
+                                                <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                                            </span>
+                                        }
+                                    </div>
+                                    <div>
+                                        <p className="text-text-dim text-sm font-medium">{item.label}</p>
+                                        <p className="text-white text-2xl font-bold mt-1 font-mono">{item.val} <span className="text-xs font-sans font-normal text-primary ml-1">{item.sub}</span></p>
+                                    </div>
+                                </div>
+                            ))}
+                        </section>
+                        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 h-full">
+                            <div className="xl:col-span-2 flex flex-col gap-4">
+                                <div className="flex items-center justify-between">
+                                    <h3 className="text-white text-xl font-bold">Log Hoạt động</h3>
+                                    <div className="flex gap-2">
+                                        <input className="bg-[#1c2720] border border-border-dark rounded text-sm text-white px-3 py-1.5 focus:border-primary focus:ring-0 placeholder-text-dim/50" placeholder="Tìm kiếm log..." type="text"/>
+                                        <button className="p-1.5 rounded bg-[#1c2720] border border-border-dark text-text-dim hover:text-white">
+                                            <span className="material-symbols-outlined text-[20px]">filter_list</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="w-full overflow-hidden rounded-xl border border-border-dark bg-card-dark flex-1 min-h-[400px]">
+                                    <div className="overflow-x-auto">
+                                        <table className="w-full text-left text-sm text-text-dim">
+                                            <thead className="bg-[#111814] text-xs uppercase font-semibold text-white border-b border-border-dark">
+                                                <tr>
+                                                    <th className="px-6 py-4">Thời gian</th>
+                                                    <th className="px-6 py-4">Người dùng/System</th>
+                                                    <th className="px-6 py-4">Hành động</th>
+                                                    <th className="px-6 py-4">Module</th>
+                                                    <th className="px-6 py-4 text-center">Trạng thái</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-border-dark/50">
+                                                {[
+                                                    {time: "10:42:15 AM", user: "Admin_01", action: "Cập nhật cấu hình SMTP", mod: "System", status: "Thành công", color: "primary"},
+                                                    {time: "10:38:02 AM", user: "System (Auto)", action: "Đồng bộ dữ liệu AMIS", mod: "Integration", status: "Thành công", color: "primary"},
+                                                    {time: "09:15:44 AM", user: "User_22", action: "Xuất báo cáo thuế Q1", mod: "Export", status: "Đang xử lý", color: "yellow-500"},
+                                                    {time: "08:50:11 AM", user: "System (Auto)", action: "Backup Database Full", mod: "Database", status: "Thành công", color: "primary"},
+                                                    {time: "08:30:00 AM", user: "User_05", action: "Lỗi kết nối API Gateway", mod: "Network", status: "Thất bại", color: "red-500"}
+                                                ].map((row, i) => (
+                                                    <tr key={i} className="hover:bg-[#28392f]/50 transition-colors">
+                                                        <td className="px-6 py-4 font-mono text-xs">{row.time}</td>
+                                                        <td className="px-6 py-4 font-medium text-white">{row.user}</td>
+                                                        <td className="px-6 py-4">{row.action}</td>
+                                                        <td className="px-6 py-4"><span className="inline-flex items-center px-2 py-1 rounded bg-[#28392f] text-xs text-white border border-border-dark">{row.mod}</span></td>
+                                                        <td className="px-6 py-4 text-center">
+                                                            <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-${row.color.split('-')[0]}-500/10 text-${row.color} border border-${row.color}/20`}>
+                                                                {row.status}
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="flex flex-col gap-6">
+                                <div className="flex flex-col gap-4">
+                                    <h3 className="text-white text-xl font-bold">Cài đặt Nâng cao</h3>
+                                    <div className="bg-card-dark border border-border-dark rounded-xl p-5 flex flex-col gap-5">
+                                        <div className="flex items-center justify-between">
+                                            <div className="flex flex-col">
+                                                <span className="text-white text-sm font-medium">Chế độ Debug</span>
+                                                <span className="text-text-dim text-xs">Hiển thị lỗi chi tiết trên UI</span>
+                                            </div>
+                                            <div className="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                                                <input className="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-gray-600" id="toggle1" name="toggle" type="checkbox"/>
+                                                <label className="toggle-label block overflow-hidden h-5 rounded-full bg-gray-700 cursor-pointer" htmlFor="toggle1"></label>
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col gap-2">
+                                            <label className="text-white text-sm font-medium">AMIS API Key</label>
+                                            <div className="flex gap-2">
+                                                <input className="bg-[#111814] border border-border-dark rounded-lg text-sm text-text-dim px-3 py-2 w-full font-mono focus:outline-none" disabled type="password" value="sk_live_51M..."/>
+                                                <button className="text-text-dim hover:text-white p-2">
+                                                    <span className="material-symbols-outlined">visibility</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex flex-col gap-4 flex-1">
+                                    <h3 className="text-white text-xl font-bold">Lịch sử Cập nhật</h3>
+                                    <div className="bg-card-dark border border-border-dark rounded-xl p-0 overflow-hidden flex-1">
+                                        <div className="relative pl-8 pr-4 py-4 space-y-6 before:absolute before:inset-0 before:ml-5 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border-dark before:to-transparent">
+                                            {[
+                                                {v: "v2.4.0 (Current)", t: "Tích hợp AMIS Phase 2", d: "20 Oct, 2023", color: "primary"},
+                                                {v: "v2.3.5", t: "Bản vá bảo mật Q3", d: "15 Oct, 2023", color: "text-dim"},
+                                                {v: "v2.3.0", t: "Giao diện Dashboard mới", d: "01 Oct, 2023", color: "text-dim"}
+                                            ].map((item, i) => (
+                                                <div key={i} className="relative group">
+                                                    <div className={`absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border-2 border-${item.color === 'primary' ? 'primary' : 'border-dark'} bg-[#111814]`}></div>
+                                                    <div className="flex flex-col gap-1 ml-6">
+                                                        <span className={`${item.color === 'primary' ? 'text-primary' : 'text-text-dim'} text-xs font-bold font-mono`}>{item.v}</span>
+                                                        <h4 className="text-white text-sm font-semibold">{item.t}</h4>
+                                                        <span className="text-text-dim text-[10px] mt-1">{item.d}</span>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                 </main>
+             );
+        };
+
+        const InvoiceList = () => {
+             // Screen 2: Invoice List
+             return (
+                 <main className="flex-1 flex flex-col h-full relative overflow-hidden bg-background-light dark:bg-background-dark p-6 overflow-y-auto">
+                    <div className="max-w-[1400px] mx-auto flex flex-col gap-6 w-full">
+                        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                            <div className="flex flex-col gap-1">
+                                <h1 className="text-3xl font-bold dark:text-white">Danh sách Hóa đơn</h1>
+                                <p className="text-gray-500 dark:text-text-secondary text-sm">Quản lý chi tiết, kiểm tra rủi ro và đồng bộ hóa đơn.</p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-3">
+                                <button className="flex items-center gap-2 px-4 h-10 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-bold shadow-lg shadow-green-500/20 transition-all">
+                                    <span className="material-symbols-outlined text-lg">sync</span>
+                                    Đồng bộ AMIS
+                                </button>
+                            </div>
+                        </div>
+                        
+                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {[
+                                {label: "Tổng số hóa đơn", val: "1,240", icon: "receipt", color: "primary"},
+                                {label: "Tổng tiền thuế GTGT", val: "450.000.000 đ", icon: "monetization_on", color: "slate-500"},
+                                {label: "Hóa đơn rủi ro cao", val: "12", icon: "warning", color: "red-500"}
+                            ].map((stat, i) => (
+                                <div key={i} className="flex flex-col gap-1 rounded-xl p-5 border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm">
+                                    <div className="flex items-center justify-between">
+                                        <p className="text-gray-500 dark:text-text-secondary text-sm font-medium">{stat.label}</p>
+                                        <span className={`material-symbols-outlined text-${stat.color} bg-${stat.color.split('-')[0]}/20 p-1.5 rounded-lg`}>{stat.icon}</span>
+                                    </div>
+                                    <div className="flex items-baseline gap-2 mt-2">
+                                        <p className="text-2xl font-bold dark:text-white">{stat.val}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="flex flex-col rounded-xl border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm overflow-hidden">
+                             <div className="p-4 border-b border-gray-200 dark:border-border-dark bg-gray-50/50 dark:bg-surface-dark/50">
+                                <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                                    <div className="md:col-span-4 lg:col-span-3">
+                                        <label className="block text-xs font-medium text-gray-500 dark:text-text-secondary mb-1">Tìm kiếm chung</label>
+                                        <div className="relative">
+                                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                <span className="material-symbols-outlined text-gray-400" style={{fontSize: "20px"}}>search</span>
+                                            </div>
+                                            <input className="block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-border-dark rounded-lg leading-5 bg-white dark:bg-background-dark text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm" placeholder="Số hóa đơn, tên nhà cung cấp..." type="text"/>
+                                        </div>
+                                    </div>
+                                    {/* Additional filters omitted for brevity in demo but can be added */}
+                                </div>
+                            </div>
+                            <div className="overflow-x-auto">
+                                <table className="min-w-full divide-y divide-gray-200 dark:divide-border-dark">
+                                    <thead className="bg-gray-50 dark:bg-surface-dark">
+                                        <tr>
+                                            <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider">Ngày hóa đơn</th>
+                                            <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider">Số hóa đơn</th>
+                                            <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider">Nhà cung cấp</th>
+                                            <th className="px-6 py-3 text-right text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider">Tổng tiền</th>
+                                            <th className="px-6 py-3 text-center text-xs font-semibold text-gray-500 dark:text-text-secondary uppercase tracking-wider">Rủi ro</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="bg-white dark:bg-surface-dark divide-y divide-gray-200 dark:divide-border-dark">
+                                        {[
+                                            {d: "24/05/2024", n: "00123958", s: "CÔNG TY TNHH TM DV AN PHÁT", t: "15,000,000", r: "Cao", rc: "red"},
+                                            {d: "23/05/2024", n: "00552147", s: "CÔNG TY CỔ PHẦN CÔNG NGHỆ NEXT", t: "8,500,000", r: "An toàn", rc: "green"},
+                                            {d: "22/05/2024", n: "00998231", s: "CÔNG TY LOGISTICS HẢI HÀ", t: "42,000,000", r: "Cảnh báo", rc: "yellow"}
+                                        ].map((row, i) => (
+                                            <tr key={i} className="hover:bg-gray-50 dark:hover:bg-background-dark/50 transition-colors">
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{row.d}</td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">{row.n}</td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white font-medium max-w-[200px] truncate">{row.s}</td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white text-right font-medium">{row.t}</td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-center">
+                                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-${row.rc}-100 text-${row.rc}-800 dark:bg-${row.rc}-500/20 dark:text-${row.rc}-400`}>
+                                                        {row.r}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                 </main>
+             );
+        };
+
+        const TaxManager = () => {
+            // Screen 8: Tax Manager
+            return (
+                 <main className="flex-1 flex flex-col p-6 max-w-[1600px] w-full mx-auto overflow-y-auto">
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                        <div className="flex flex-col gap-2">
+                            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Bảng kê & Tờ khai GTGT</h1>
+                            <p className="text-slate-500 dark:text-slate-400">Quản lý số liệu mua vào, bán ra và tờ khai thuế theo kỳ.</p>
+                        </div>
+                        <div className="flex items-center gap-3 bg-white dark:bg-surface-dark p-1.5 rounded-lg border border-slate-200 dark:border-border-dark shadow-sm">
+                            <span className="text-sm font-medium text-slate-500 dark:text-slate-400 px-2">Kỳ tính thuế:</span>
+                            <div className="flex items-center gap-2">
+                                <button className="px-3 py-1.5 text-sm font-medium rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">Tháng</button>
+                                <button className="px-3 py-1.5 text-sm font-bold rounded bg-green-50 dark:bg-green-900/20 text-primary shadow-sm">Quý</button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                         {[
+                             {t: "Tổng hóa đơn", v: "227", i: "receipt_long", c: "bg-slate-100 dark:bg-slate-800"},
+                             {t: "Doanh số chưa thuế", v: "2,450,000,000", i: "attach_money", c: "bg-emerald-50 dark:bg-emerald-900/20"},
+                             {t: "Tổng thuế đầu vào", v: "185,000,000", i: "input", c: "bg-orange-50 dark:bg-orange-900/20"},
+                             {t: "Thuế phải nộp", v: "60,000,000", i: "account_balance", c: "bg-red-50 dark:bg-red-900/20"},
+                         ].map((item, i) => (
+                            <div key={i} className="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm hover:border-primary/50 transition-colors">
+                                <div className="flex justify-between items-start mb-2">
+                                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{item.t}</p>
+                                    <div className={`p-1.5 rounded ${item.c}`}>
+                                        <span className="material-symbols-outlined text-[20px]">{item.i}</span>
+                                    </div>
+                                </div>
+                                <p className="text-2xl font-bold text-slate-900 dark:text-white">{item.v}</p>
+                            </div>
+                         ))}
+                     </div>
+
+                     <div className="mt-8 flex flex-col gap-4">
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white">Tờ khai GTGT nháp</h3>
+                        <div className="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-6 overflow-hidden">
+                            <div className="grid grid-cols-12 gap-4 text-sm font-medium text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-border-dark pb-3 mb-3">
+                                <div className="col-span-1">Mã</div>
+                                <div className="col-span-5">Tên chỉ tiêu</div>
+                                <div className="col-span-3 text-right">Giá trị HHDV</div>
+                                <div className="col-span-3 text-right">Thuế GTGT</div>
+                            </div>
+                            
+                            <div className="py-2 text-primary font-bold uppercase text-xs tracking-wider mb-2">[I] Hàng hóa dịch vụ mua vào</div>
+                            <div className="grid grid-cols-12 gap-4 py-3 items-center border-b border-slate-100 dark:border-slate-800">
+                                <div className="col-span-1 font-mono text-slate-500">[23]</div>
+                                <div className="col-span-5 text-slate-900 dark:text-white">Giá trị và thuế GTGT của HHDV mua vào</div>
+                                <div className="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300">2,450,000,000</div>
+                                <div className="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300">245,000,000</div>
+                            </div>
+
+                             <div className="py-2 text-primary font-bold uppercase text-xs tracking-wider mt-4 mb-2">[II] Hàng hóa dịch vụ bán ra</div>
+                            <div className="grid grid-cols-12 gap-4 py-3 items-center border-b border-slate-100 dark:border-slate-800">
+                                <div className="col-span-1 font-mono text-slate-500">[26]</div>
+                                <div className="col-span-5 text-slate-900 dark:text-white">Tổng doanh thu và thuế GTGT của HHDV bán ra</div>
+                                <div className="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300">425,000,000</div>
+                                <div className="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300">42,500,000</div>
+                            </div>
+
+                            <div className="grid grid-cols-12 gap-4 py-3 items-center bg-slate-50 dark:bg-[#111418] rounded-lg mt-4 px-2">
+                                <div className="col-span-1 font-mono text-slate-500 font-bold">[40]</div>
+                                <div className="col-span-5 text-slate-900 dark:text-white font-bold">Thuế GTGT còn phải nộp trong kỳ</div>
+                                <div className="col-span-3 text-right font-mono text-slate-700 dark:text-slate-300 opacity-50">-</div>
+                                <div className="col-span-3 text-right font-mono text-red-500 font-bold text-lg">60,000,000</div>
+                            </div>
+                        </div>
+                    </div>
+                 </main>
+            );
+        }
+
+        const ConfigConnect = () => {
+            // Screen 3: Config Connection
+             return (
+                 <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-y-auto">
+                    <div className="flex flex-col gap-2 mb-8">
+                        <div className="flex items-center gap-3">
+                            <div className="p-2 bg-primary/10 rounded-lg">
+                                <span className="material-symbols-outlined text-primary text-3xl">settings_ethernet</span>
+                            </div>
+                            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-gray-800 dark:text-white">
+                                Cấu hình Kết nối
+                            </h1>
+                        </div>
+                        <p className="text-secondary dark:text-gray-400 text-base md:text-lg max-w-3xl leading-relaxed">
+                            Thiết lập thông tin kết nối với Tổng cục Thuế và AMIS Kế toán.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
+                         {/* TCT Config */}
+                        <div className="bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden flex flex-col h-full">
+                             <div className="px-6 py-5 border-b border-gray-100 dark:border-gray-700/50 flex items-center justify-between bg-gray-50/50 dark:bg-gray-800/30">
+                                <div className="flex items-center gap-3">
+                                    <div className="h-10 w-10 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center shrink-0 border border-red-100 dark:border-red-900/30">
+                                        <span className="material-symbols-outlined text-red-600 dark:text-red-400">account_balance</span>
+                                    </div>
+                                    <div>
+                                        <h2 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">Tổng cục Thuế</h2>
+                                        <p className="text-xs text-secondary dark:text-gray-400 mt-0.5">Đồng bộ hóa đơn đầu vào/ra</p>
+                                    </div>
+                                </div>
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span> Đã kết nối
+                                </span>
+                            </div>
+                            <div className="p-6 flex flex-col gap-5 flex-1">
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Mã số thuế (MST)</label>
+                                    <input className="w-full bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg py-2.5 px-4 text-gray-900 dark:text-white" type="text" defaultValue="0100109106"/>
+                                </div>
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Tài khoản</label>
+                                    <input className="w-full bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg py-2.5 px-4 text-gray-900 dark:text-white" type="text" defaultValue="0100109106-QL"/>
+                                </div>
+                                 <button className="flex items-center justify-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-lg transition-colors border border-gray-200 dark:border-gray-700 mt-4">
+                                    <span className="material-symbols-outlined text-[18px]">refresh</span> Kiểm tra kết nối
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* AMIS Config */}
+                         <div className="bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden flex flex-col h-full">
+                            <div className="px-6 py-5 border-b border-gray-100 dark:border-gray-700/50 flex items-center justify-between bg-gray-50/50 dark:bg-gray-800/30">
+                                <div className="flex items-center gap-3">
+                                    <div className="h-10 w-10 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/30">
+                                        <span className="material-symbols-outlined text-blue-600 dark:text-blue-400">receipt_long</span>
+                                    </div>
+                                    <div>
+                                        <h2 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">AMIS Kế toán</h2>
+                                        <p className="text-xs text-secondary dark:text-gray-400 mt-0.5">Tích hợp hạch toán tự động</p>
+                                    </div>
+                                </div>
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-gray-400"></span> Chưa cấu hình
+                                </span>
+                            </div>
+                             <div className="p-6 flex flex-col gap-5 flex-1">
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">App ID</label>
+                                    <input className="w-full bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg py-2.5 px-4 text-gray-900 dark:text-white" placeholder="Nhập App ID" type="text"/>
+                                </div>
+                                 <button className="flex items-center justify-center gap-2 px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg transition-colors mt-auto pt-2">
+                                    <span className="material-symbols-outlined text-[18px]">wifi_tethering</span> Kết nối AMIS
+                                </button>
+                             </div>
+                        </div>
+                    </div>
+                 </main>
+             );
+        }
+
+        const LoginScreen = () => {
+             // Screen 10: Login
+             return (
+                 <div className="flex min-h-screen w-full overflow-hidden bg-background-dark text-white">
+                    <div className="hidden lg:flex lg:w-1/2 relative flex-col justify-between bg-surface-dark overflow-hidden p-16">
+                        <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/80 to-transparent"></div>
+                         <div className="relative z-10 flex flex-col h-full justify-between">
+                             <h1 className="text-2xl font-bold tracking-tight">TechInvoice Admin</h1>
+                             <div className="max-w-xl">
+                                <h2 className="text-5xl font-black leading-tight tracking-tight mb-6">Quản lý hóa đơn & <span className="text-primary">Kê khai thuế</span></h2>
+                                <p className="text-lg text-text-secondary leading-relaxed mb-8 border-l-4 border-primary pl-6">Hệ thống tích hợp trực tiếp với AMIS Kế toán.</p>
+                             </div>
+                         </div>
+                    </div>
+                    <div className="w-full lg:w-1/2 flex flex-col justify-center items-center p-6 lg:p-12 relative overflow-y-auto">
+                        <div className="w-full max-w-[440px] flex flex-col gap-8">
+                             <div className="flex flex-col gap-2">
+                                <h2 className="text-3xl font-black leading-tight tracking-tight">Chào mừng trở lại</h2>
+                            </div>
+                            <form className="flex flex-col gap-5" onSubmit={(e) => e.preventDefault()}>
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-base font-medium">Email</label>
+                                    <input className="w-full h-14 rounded-lg border border-border-dark bg-surface-dark px-4 text-white placeholder-text-secondary focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="admin@techinvoice.vn" type="text"/>
+                                </div>
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-base font-medium">Mật khẩu</label>
+                                    <input className="w-full h-14 rounded-lg border border-border-dark bg-surface-dark px-4 text-white placeholder-text-secondary focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="••••••••" type="password"/>
+                                </div>
+                                <Link to="/" className="flex w-full items-center justify-center h-12 rounded-lg bg-primary hover:bg-primary-hover text-white font-bold text-sm tracking-[0.015em] transition-all shadow-lg shadow-green-500/20 mt-2">
+                                    Đăng nhập
+                                </Link>
+                            </form>
+                        </div>
+                    </div>
+                 </div>
+             );
+        }
+
+        const Placeholder = ({ title }) => (
+            <div className="flex flex-1 items-center justify-center flex-col text-text-dim">
+                <span className="material-symbols-outlined text-6xl mb-4 opacity-50">construction</span>
+                <h2 className="text-2xl font-bold text-white">{title}</h2>
+                <p>Component is currently under development.</p>
+                <Link to="/" className="mt-4 text-primary hover:underline">Back to Dashboard</Link>
+            </div>
+        );
+
+        // --- App Layout Wrapper ---
+        const AppLayout = ({ children }) => {
+            const location = useLocation();
+            const isLogin = location.pathname === '/login';
+
+            if (isLogin) return children;
+
+            return (
+                <div className="flex h-screen w-full overflow-hidden">
+                    <Sidebar />
+                    {children}
+                </div>
+            );
+        };
+
+        // --- Main Application ---
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <AppLayout>
+                        <Routes>
+                            <Route path="/" element={<Dashboard />} />
+                            <Route path="/invoice-list" element={<InvoiceList />} />
+                            <Route path="/invoice-list-v2" element={<Placeholder title="Invoice List V2 (Screen 11)" />} />
+                            <Route path="/tax-manager" element={<TaxManager />} />
+                            <Route path="/invoice-risks" element={<Placeholder title="Invoice Risks (Screen 4)" />} />
+                            <Route path="/sync-amis" element={<Placeholder title="Sync AMIS (Screen 7)" />} />
+                            <Route path="/download-invoice" element={<Placeholder title="Download Invoice (Screen 5)" />} />
+                            <Route path="/config-connect" element={<ConfigConnect />} />
+                            <Route path="/users" element={<Placeholder title="User Management (Screen 6)" />} />
+                            <Route path="/login" element={<LoginScreen />} />
+                            <Route path="/profile" element={<Placeholder title="User Profile" />} />
+                        </Routes>
+                    </AppLayout>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
